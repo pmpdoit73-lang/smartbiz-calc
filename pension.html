@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>국민연금 · 노후 월 생활비 분석기 | Smart Biz 무료 계산기</title>
+<meta name="description" content="현재 나이·은퇴 나이·예상 국민연금·기타 연금·희망 월 생활비를 넣어 매월 부족액, 은퇴 후 20~30년 필요 노후자금, 매달 추가로 모아야 할 금액을 계산합니다. 예상 국민연금 간이 산식 포함.">
+<link rel="canonical" href="https://pmpdoit73-lang.github.io/smartbiz-calc/pension.html">
+<style>
+:root{
+  --navy:#0f1b2e; --navy-2:#16263f; --navy-3:#1e3350;
+  --gold:#d4af37; --gold-soft:#f0e2b0; --gold-deep:#9a7b16;
+  --paper:#f8f6f1; --card:#ffffff; --ink:#16223a; --muted:#5b6678; --line:#e4dfd3;
+  --ok:#1f6e43; --warn:#9a4a12; --err:#a32626;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;font-family:"Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;background:var(--paper);color:var(--ink);font-size:18px;line-height:1.7;word-break:keep-all}
+a{color:inherit}
+button,input,select{font-family:inherit}
+.site-header{background:var(--navy);color:#fff;position:sticky;top:0;z-index:50;border-bottom:2px solid var(--gold)}
+.header-inner{max-width:1080px;margin:0 auto;padding:14px 20px;display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:#fff;font-weight:800;font-size:20px;letter-spacing:.02em}
+.brand .mark{width:38px;height:38px;border-radius:10px;background:var(--gold);color:var(--navy);display:grid;place-items:center;font-weight:900;font-size:19px}
+.brand small{display:block;font-size:12px;color:var(--gold-soft);font-weight:600;letter-spacing:.05em;line-height:1.3}
+.header-spacer{flex:1}
+.header-link{display:inline-flex;align-items:center;gap:6px;text-decoration:none;font-size:15px;font-weight:700;color:var(--navy);background:var(--gold);padding:9px 16px;border-radius:999px;white-space:nowrap;min-height:44px}
+.header-link:hover{background:#e6c451}
+.hero{background:linear-gradient(135deg,var(--navy) 0%,var(--navy-2) 55%,var(--navy-3) 100%);color:#fff;padding:40px 20px 38px}
+.hero-inner{max-width:1080px;margin:0 auto}
+.eyebrow{display:inline-block;font-size:14px;font-weight:700;letter-spacing:.08em;color:var(--gold);border:1px solid rgba(212,175,55,.55);border-radius:999px;padding:4px 14px;margin-bottom:14px}
+.hero h1{margin:0 0 12px;font-size:36px;line-height:1.3;letter-spacing:-.02em}
+.hero h1 em{color:var(--gold);font-style:normal}
+.hero p{margin:0;color:#c7d2e0;font-size:18px;max-width:800px}
+.wrap{max-width:1080px;margin:0 auto;padding:28px 20px 10px}
+.calc{background:var(--card);border:1px solid var(--line);border-radius:20px;box-shadow:0 8px 26px rgba(15,27,46,.07);padding:28px 26px}
+.calc h2{margin:0 0 6px;font-size:24px;color:var(--navy);letter-spacing:-.01em}
+.calc .sub{margin:0 0 20px;color:var(--muted);font-size:16px}
+.field{margin-bottom:18px}
+.field label,.field .label{display:block;font-weight:800;font-size:18px;margin-bottom:8px;color:var(--navy)}
+.hint{font-size:15px;color:var(--muted);margin-top:6px}
+.input-money{display:flex;align-items:center;gap:10px;background:#fff;border:2px solid #cfd5e0;border-radius:14px;padding:4px 14px;transition:border-color .15s}
+.input-money:focus-within{border-color:var(--gold);box-shadow:0 0 0 4px rgba(212,175,55,.18)}
+.input-money input{flex:1;border:0;outline:0;font-size:24px;font-weight:800;color:var(--navy);padding:11px 0;min-width:0;text-align:right;line-height:1.2;background:transparent}
+.input-money .unit{font-size:18px;font-weight:700;color:var(--muted);flex:0 0 auto}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+select.big{width:100%;font-size:19px;font-weight:700;color:var(--navy);padding:13px 14px;border-radius:14px;border:2px solid #cfd5e0;background:#fff;min-height:56px}
+select.big:focus{outline:none;border-color:var(--gold);box-shadow:0 0 0 4px rgba(212,175,55,.18)}
+.slider-row{display:flex;align-items:center;gap:16px}
+input[type=range]{flex:1;height:44px;accent-color:var(--gold-deep)}
+.slider-val{flex:0 0 auto;min-width:96px;text-align:right;font-size:24px;font-weight:900;color:var(--navy)}
+.result{margin-top:24px;background:var(--navy);color:#fff;border-radius:20px;padding:26px 24px;box-shadow:0 10px 26px rgba(15,27,46,.18)}
+.result .r-head{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:10px}
+.result .r-head h3{margin:0;font-size:20px;color:var(--gold-soft);letter-spacing:.02em}
+.result .r-head span{font-size:14px;color:#9fb0c7}
+.big{font-size:42px;font-weight:900;line-height:1.2;letter-spacing:-.02em;color:#fff}
+.big .unit{font-size:22px;font-weight:700;color:var(--gold-soft);margin-left:4px}
+.big-label{font-size:15px;color:#9fb0c7;margin-bottom:2px}
+.badge{display:inline-block;margin-top:10px;font-size:15px;font-weight:800;border-radius:999px;padding:4px 14px}
+.badge.ok{background:#1f6e43;color:#eafff2}
+.badge.warn{background:#8a4b12;color:#fff3df}
+.rows{margin-top:16px;border-top:1px solid rgba(255,255,255,.14);padding-top:12px}
+.row{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:8px 0;font-size:17px;color:#c7d2e0;border-bottom:1px dashed rgba(255,255,255,.12)}
+.row:last-child{border-bottom:0}
+.row b{color:#fff;font-size:19px;white-space:nowrap}
+.row.total b{color:var(--gold);font-size:23px}
+.note-line{margin-top:12px;font-size:15px;color:#9fb0c7;line-height:1.65}
+.actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:18px}
+.btn{border:0;border-radius:14px;font-size:18px;font-weight:800;padding:14px 22px;cursor:pointer;min-height:54px;flex:1 1 160px}
+.btn-gold{background:var(--gold);color:var(--navy)}
+.btn-gold:hover{background:#e6c451}
+.btn-ghost{background:transparent;color:#fff;border:2px solid rgba(255,255,255,.4)}
+.btn-ghost:hover{border-color:var(--gold);color:var(--gold-soft)}
+.info{margin-top:24px;background:#fffdf6;border:1px solid #eddfb2;border-left:6px solid var(--gold);border-radius:14px;padding:20px 22px;font-size:16px;color:#4c4a40}
+.info h3{margin:0 0 8px;font-size:19px;color:var(--navy)}
+.info h4{margin:16px 0 6px;font-size:17px;color:var(--navy)}
+.info ul{margin:0;padding-left:20px}
+.info li{margin:6px 0}
+.info code{background:#f1ead4;border-radius:6px;padding:2px 6px;font-size:15px;color:#4b3d0e}
+.subcalc{margin-top:20px;background:#fff;border:1.5px dashed #d8c98e;border-radius:16px;padding:18px 18px 14px}
+.subcalc h3{margin:0 0 4px;font-size:18px;color:var(--navy)}
+.subcalc p{margin:0 0 12px;font-size:15px;color:var(--muted)}
+.subcalc .out{margin-top:12px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;background:#faf5e3;border-radius:12px;padding:12px 14px;font-size:16px}
+.subcalc .out b{font-size:22px;color:var(--navy)}
+.subcalc .btn-apply{border:0;border-radius:12px;background:var(--navy);color:var(--gold-soft);font-weight:800;font-size:16px;padding:10px 16px;cursor:pointer;min-height:46px}
+.links{display:flex;gap:12px;flex-wrap:wrap;margin:26px 0 6px}
+.link-btn{flex:1 1 220px;text-align:center;text-decoration:none;background:var(--navy);color:var(--gold-soft);font-weight:800;border-radius:14px;padding:15px 18px;font-size:17px;min-height:54px;display:flex;align-items:center;justify-content:center}
+.link-btn:hover{background:var(--navy-3)}
+.link-btn.outline{background:#fff;color:var(--navy);border:2px solid var(--line)}
+.link-btn.outline:hover{border-color:var(--gold)}
+.site-footer{margin-top:40px;background:var(--navy);color:#94a3b8;padding:26px 20px 30px;font-size:15px}
+.footer-inner{max-width:1080px;margin:0 auto;display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between}
+.site-footer a{color:var(--gold-soft);font-weight:700;text-decoration:none}
+@media (max-width:640px){
+  body{font-size:17px}
+  .hero{padding:30px 18px 28px}
+  .hero h1{font-size:28px}
+  .hero p{font-size:16px}
+  .wrap{padding:20px 14px 8px}
+  .calc{padding:22px 18px;border-radius:16px}
+  .result{padding:22px 18px;border-radius:16px}
+  .big{font-size:33px}
+  .grid2,.grid3{grid-template-columns:1fr}
+  .header-inner{padding:12px 14px}
+  .brand{font-size:18px}
+  .header-link{font-size:14px;padding:8px 12px}
+  .input-money input{font-size:22px}
+  .row{font-size:16px}
+  .row b{font-size:17px}
+  .row.total b{font-size:21px}
+}
+</style>
+</head>
+<body>
+<header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="index.html" aria-label="Smart Biz 무료 계산기 홈으로 이동">
+      <span class="mark">SB</span>
+      <span>Smart Biz<small>무료 계산기</small></span>
+    </a>
+    <span class="header-spacer"></span>
+    <a class="header-link" href="https://smartbiz-kr.blogspot.com/">← Smart Biz 블로그</a>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="hero-inner">
+    <span class="eyebrow">2026년 국민연금 A값 3,193,511원 반영 · 2026.12.31 확인</span>
+    <h1>국민연금 · 노후<br><em>월 생활비 분석기</em></h1>
+    <p>은퇴 후 매달 얼마가 부족한지, 20~30년 동안 필요한 노후자금이 얼마인지, 지금부터 매달 얼마를 모아야 하는지 계산해 보세요.</p>
+  </div>
+</section>
+
+<main class="wrap">
+  <section class="calc" aria-label="국민연금 노후 생활비 계산">
+    <h2>나이 · 연금 · 희망 생활비 입력</h2>
+    <p class="sub">예상 국민연금은 국민연금공단 '예상연금 간단계산' 또는 '내 연금 알아보기'에서 확인한 금액을 넣으면 됩니다.</p>
+
+    <div class="grid3">
+      <div class="field">
+        <label for="ageNow">현재 나이</label>
+        <div class="input-money"><input id="ageNow" type="number" inputmode="numeric" min="20" max="90" value="50"><span class="unit">세</span></div>
+      </div>
+      <div class="field">
+        <label for="ageRetire">은퇴 목표 나이</label>
+        <div class="input-money"><input id="ageRetire" type="number" inputmode="numeric" min="40" max="90" value="65"><span class="unit">세</span></div>
+      </div>
+      <div class="field">
+        <label for="period">은퇴 후 기간</label>
+        <select id="period" class="big">
+          <option value="20">20년</option>
+          <option value="25" selected>25년</option>
+          <option value="30">30년</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="grid2">
+      <div class="field">
+        <label for="natPen">예상 월 국민연금 (세전)</label>
+        <div class="input-money"><input id="natPen" type="text" inputmode="numeric" value="1,200,000"><span class="unit">원</span></div>
+        <p class="hint">65세부터 받는 예상 노령연금 월액 (조기수령·연기수령 반영)</p>
+      </div>
+      <div class="field">
+        <label for="otherPen">기타 연금 (퇴직연금·개인연금 등) 월</label>
+        <div class="input-money"><input id="otherPen" type="text" inputmode="numeric" value="300,000"><span class="unit">원</span></div>
+        <p class="hint">매달 받을 수 있는 연금형 소득 합계</p>
+      </div>
+      <div class="field">
+        <label for="want">희망 월 생활비</label>
+        <div class="input-money"><input id="want" type="text" inputmode="numeric" value="2,500,000"><span class="unit">원</span></div>
+        <p class="hint">은퇴 후 매달 쓰고 싶은 생활비 (현재 가치)</p>
+      </div>
+      <div class="field">
+        <label for="rate">예상 연 수익률 (적립·운용)</label>
+        <div class="slider-row">
+          <input id="rate" type="range" min="0" max="7" step="0.5" value="3.5" aria-describedby="rate-hint">
+          <span class="slider-val" id="rateVal">3.5%</span>
+        </div>
+        <p class="hint" id="rate-hint">0~7% 범위에서 움직여 보세요. 예금·채권·배당 등 노후자금 운용을 가정한 수치입니다.</p>
+      </div>
+    </div>
+
+    <div class="result" aria-live="polite">
+      <div class="r-head">
+        <h3>매월 부족한 생활비</h3>
+        <span>현재 가치 기준 · 물가상승 미반영</span>
+      </div>
+      <div class="big-label" id="pen-big-label">희망 생활비 − (국민연금 + 기타 연금)</div>
+      <div class="big"><span id="pen-gap">0</span><span class="unit">원</span></div>
+      <span class="badge ok" id="pen-badge">매월 부족</span>
+
+      <div class="rows">
+        <div class="row"><span>연금 월 합계</span><b id="pen-total-pen">0원</b></div>
+        <div class="row"><span>연금 충당률</span><b id="pen-cover">0%</b></div>
+        <div class="row"><span>은퇴 후 총 필요 생활비 (<span id="pen-years">25</span>년)</span><b id="pen-need">0원</b></div>
+        <div class="row"><span>연금으로 충당되는 금액</span><b id="pen-covered">0원</b></div>
+        <div class="row"><span>은퇴 후 필요 노후자금 (부족분 총액)</span><b id="pen-short-total">0원</b></div>
+        <div class="row"><span>은퇴까지 남은 기간</span><b id="pen-remain">0년 0개월</b></div>
+        <div class="row total"><span>매달 추가로 모아야 할 금액</span><b id="pen-monthly">0원</b></div>
+      </div>
+      <p class="note-line" id="pen-note"></p>
+
+      <div class="actions">
+        <button type="button" class="btn btn-gold" id="pen-copy">결과 복사</button>
+        <button type="button" class="btn btn-ghost" id="pen-reset">초기화</button>
+      </div>
+    </div>
+
+    <div class="subcalc">
+      <h3>예상 국민연금, 직접 계산해 보기 (간이 산식)</h3>
+      <p>국민연금공단 2026년 기본연금액 산식을 단순화한 값입니다. 실제 예상액은 가입 이력·재평가율에 따라 달라지므로 참고용으로만 사용하세요.</p>
+      <div class="grid2">
+        <div class="field" style="margin-bottom:10px">
+          <label for="bval">가입기간 평균 기준소득월액 (B값)</label>
+          <div class="input-money"><input id="bval" type="text" inputmode="numeric" value="3,000,000"><span class="unit">원</span></div>
+        </div>
+        <div class="field" style="margin-bottom:10px">
+          <label for="pyears">총 가입기간</label>
+          <div class="input-money"><input id="pyears" type="number" inputmode="numeric" min="0" max="60" value="25"><span class="unit">년</span></div>
+        </div>
+      </div>
+      <div class="out">
+        <span>2026년 산식 기준 예상 월 연금액 <b id="p-est">0원</b></span>
+        <button type="button" class="btn-apply" id="p-apply">예상 국민연금에 넣기</button>
+      </div>
+      <p class="hint" id="p-est-note" style="margin-top:10px"></p>
+    </div>
+
+    <div class="info">
+      <h3>국민연금 기본 산식과 2026년 기준값</h3>
+      <ul>
+        <li><b>기본연금액(연)</b> = <code>1.29 × (A + B) × (1 + 0.05 × n/12) × 지급률</code>
+          <br>A = 연금 수급 전 3년간 전체 가입자 평균소득월액의 평균(<b>2026년 3,193,511원</b>), B = 내 가입기간 평균 기준소득월액(재평가 반영), n = 20년을 초과한 가입월수.</li>
+        <li><b>지급률</b>: 가입기간 10년 50%, 1년마다 5%포인트씩 올라 20년 이상은 100%. 10년 미만은 연금 대신 반환일시금으로 돌려받습니다.</li>
+        <li><b>2026년 기준소득월액</b>: 2026.7~2027.6 기준 하한 410,000원, 상한 6,590,000원. 연금보험료는 기준소득월액의 9.5%(근로자는 절반).</li>
+        <li><b>간이 산식의 한계</b>: 2026년 이후 가입기간에는 1.29를 적용하지만, 그 이전 가입기간은 연도별 상수(2025년 1.245 등)와 재평가율이 따로 적용됩니다. 2007년 이전 가입기간은 1.8 등 더 높은 상수가 적용돼 실제 연금이 이 계산보다 높을 수 있습니다.</li>
+        <li><b>노후자금 계산 가정</b>: 희망 생활비와 연금액은 현재 가치로 보고 물가상승률은 반영하지 않았습니다. 부족분 총액(매월 부족액 × 12 × 은퇴 후 기간)을 은퇴 시점까지 예상 수익률로 적립한다고 가정해 매달 모아야 할 금액을 계산했습니다. 실제로는 연금 수령 시점(국민연금은 보통 65세), 은퇴 후 자금 운용 수익, 물가상승, 건강보험료·세금 등이 반영되므로 달라질 수 있습니다.</li>
+        <li><b>확인</b>: 내 예상 연금액은 국민연금공단 '내 연금 알아보기'(nps.or.kr) 또는 고객센터 1355에서 확인하세요.</li>
+      </ul>
+      <p style="margin:8px 0 0;font-size:14px;color:#6d6652">※ 모의 계산 참고용입니다. 정확한 금액은 국민연금공단에서 확인하세요.</p>
+    </div>
+
+    <nav class="links" aria-label="관련 링크">
+      <a class="link-btn outline" href="index.html">← 다른 계산기 보기</a>
+      <a class="link-btn" href="https://smartbiz-kr.blogspot.com/">Smart Biz 블로그 글 보기 →</a>
+    </nav>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="footer-inner">
+    <span>© Smart Biz 무료 계산기 · 모의 계산 참고용 (정확한 금액은 국민연금공단 확인)</span>
+    <span><a href="index.html">전체 계산기 보기</a></span>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var A_VALUE = 3193511;
+  function num(el){ return Number(String(el.value).replace(/[^0-9]/g,'')) || 0; }
+  function fmt(n){ return Math.round(n).toLocaleString('ko-KR'); }
+  function won(n){ return fmt(n) + '원'; }
+  function commaInput(el){
+    el.addEventListener('input', function(){
+      var d = String(el.value).replace(/[^0-9]/g,'');
+      el.value = d ? Number(d).toLocaleString('ko-KR') : '';
+    });
+  }
+
+  ['natPen','otherPen','want','bval'].forEach(function(id){ commaInput(document.getElementById(id)); });
+  var ageNow = document.getElementById('ageNow');
+  var ageRetire = document.getElementById('ageRetire');
+  var period = document.getElementById('period');
+  var rate = document.getElementById('rate');
+  var pyears = document.getElementById('pyears');
+
+  function calcPension(){
+    var now = Number(ageNow.value) || 0;
+    var retire = Number(ageRetire.value) || 0;
+    var years = Number(period.value);
+    var np = num(document.getElementById('natPen'));
+    var op = num(document.getElementById('otherPen'));
+    var want = num(document.getElementById('want'));
+    var r = Number(rate.value);
+    document.getElementById('rateVal').textContent = r.toFixed(1) + '%';
+
+    var penTotal = np + op;
+    var gap = Math.max(0, want - penTotal);
+    var cover = want > 0 ? Math.min(100, Math.round(penTotal / want * 100)) : 0;
+    var need = want * 12 * years;
+    var covered = Math.min(penTotal, want) * 12 * years;
+    var shortTotal = gap * 12 * years;
+
+    var workYears = Math.max(0, retire - now);
+    var months = workYears * 12;
+    var monthlySave = 0;
+    if(gap > 0 && months > 0){
+      var mr = r / 100 / 12;
+      if(mr === 0) monthlySave = shortTotal / months;
+      else monthlySave = shortTotal * mr / (Math.pow(1 + mr, months) - 1);
+    }
+
+    document.getElementById('pen-years').textContent = years;
+    document.getElementById('pen-total-pen').textContent = won(penTotal);
+    document.getElementById('pen-cover').textContent = cover + '%';
+    document.getElementById('pen-need').textContent = won(need);
+    document.getElementById('pen-covered').textContent = won(covered);
+    document.getElementById('pen-short-total').textContent = won(shortTotal);
+    document.getElementById('pen-remain').textContent = workYears + '년 (' + months + '개월)';
+    document.getElementById('pen-gap').textContent = fmt(gap);
+    document.getElementById('pen-monthly').textContent = won(monthlySave);
+
+    var badge = document.getElementById('pen-badge');
+    var label = document.getElementById('pen-big-label');
+    var note;
+    if(gap > 0){
+      badge.className = 'badge warn'; badge.textContent = '매월 부족';
+      label.textContent = '희망 생활비 − (국민연금 + 기타 연금)';
+      if(months === 0){
+        note = '은퇴 목표 나이가 현재 나이보다 크지 않아 적립 기간이 없습니다. 이미 은퇴했거나 곧 은퇴한다면 부족분을 운용 자산에서 매달 꺼내 쓰게 됩니다.';
+      } else {
+        note = '은퇴까지 ' + months + '개월 동안 매달 약 ' + won(monthlySave) + '을 연 ' + r.toFixed(1) + '% 수익률로 모으면 부족분 총액 ' + won(shortTotal) + '을 만듭니다(단순 화폐가치 기준).';
+      }
+    } else {
+      badge.className = 'badge ok'; badge.textContent = '연금으로 충분';
+      label.textContent = '연금 수입이 희망 생활비를 충당합니다';
+      note = '연금 합계가 희망 생활비보다 ' + won(penTotal - want) + ' 많습니다. 다만 물가상승과 의료비 증가를 감안하면 여유분을 따로 준비해 두는 것이 좋습니다.';
+    }
+    document.getElementById('pen-note').textContent = note;
+
+    window.__penCopy = '[국민연금 · 노후 월 생활비 분석]\n' +
+      '현재 ' + now + '세 → 은퇴 ' + retire + '세 (은퇴 후 ' + years + '년, 수익률 ' + r.toFixed(1) + '%)\n' +
+      '예상 국민연금 ' + won(np) + ' + 기타 연금 ' + won(op) + ' = ' + won(penTotal) + '\n' +
+      '희망 월 생활비 ' + won(want) + ' / 매월 부족액 ' + won(gap) + ' (충당률 ' + cover + '%)\n' +
+      '은퇴 후 총 필요 생활비 ' + won(need) + ' / 필요 노후자금(부족분 총액) ' + won(shortTotal) + '\n' +
+      '매달 추가로 모아야 할 금액 ' + won(monthlySave) + '\n' +
+      '* Smart Biz 무료 계산기 모의 계산 참고용';
+  }
+
+  [ageNow, ageRetire, period, rate].forEach(function(el){ el.addEventListener('input', calcPension); el.addEventListener('change', calcPension); });
+  ['natPen','otherPen','want'].forEach(function(id){ document.getElementById(id).addEventListener('input', calcPension); });
+
+  document.getElementById('pen-reset').addEventListener('click', function(){
+    ageNow.value = 50; ageRetire.value = 65; period.value = '25';
+    document.getElementById('natPen').value = '1,200,000';
+    document.getElementById('otherPen').value = '300,000';
+    document.getElementById('want').value = '2,500,000';
+    rate.value = 3.5;
+    calcPension();
+  });
+  document.getElementById('pen-copy').addEventListener('click', function(){ copyText(this, window.__penCopy); });
+
+  /* ----- 국민연금 간이 산식 ----- */
+  function calcEstimate(){
+    var B = num(document.getElementById('bval'));
+    var years = Number(pyears.value) || 0;
+    var el = document.getElementById('p-est');
+    var noteEl = document.getElementById('p-est-note');
+    if(years < 10){
+      el.textContent = '연금 대상 아님';
+      noteEl.textContent = '가입기간이 10년 미만이면 노령연금 대신 그동안 낸 보험료를 돌려받는 반환일시금 대상입니다(국민연금법).';
+      window.__estValue = 0;
+      return;
+    }
+    var paymentRate = years >= 20 ? 1 : 0.5 + (years - 10) * 0.05;
+    var overMonths = Math.max(0, (years - 20) * 12);
+    var annual = 1.29 * (A_VALUE + B) * (1 + 0.05 * overMonths / 12) * paymentRate;
+    var monthly = Math.floor(annual / 12 / 10) * 10;
+    el.textContent = won(monthly);
+    noteEl.textContent = 'A값 3,193,511원(2026년) · 지급률 ' + Math.round(paymentRate*100) + '%' + (overMonths>0 ? ' · 20년 초과 ' + overMonths + '개월 가산(연 5%)' : '') + ' 기준. 실제 금액은 가입 시기별 상수·재평가율·부양가족연금에 따라 달라집니다.';
+    window.__estValue = monthly;
+  }
+  document.getElementById('bval').addEventListener('input', calcEstimate);
+  pyears.addEventListener('input', calcEstimate);
+  document.getElementById('p-apply').addEventListener('click', function(){
+    var v = window.__estValue || 0;
+    document.getElementById('natPen').value = v.toLocaleString('ko-KR');
+    calcPension();
+    var btn = this; var old = btn.textContent; btn.textContent = '반영됨 ✓'; setTimeout(function(){ btn.textContent = old; }, 1500);
+  });
+
+  function copyText(btn, txt){
+    txt = txt || '';
+    function done(){ var old = btn.textContent; btn.textContent = '복사됨 ✓'; setTimeout(function(){ btn.textContent = old; }, 1600); }
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(txt).then(done).catch(function(){ fallback(txt, done); });
+    } else fallback(txt, done);
+  }
+  function fallback(txt, cb){
+    var ta = document.createElement('textarea'); ta.value = txt; ta.style.position='fixed'; ta.style.opacity='0';
+    document.body.appendChild(ta); ta.select(); try{ document.execCommand('copy'); }catch(e){}
+    document.body.removeChild(ta); cb();
+  }
+
+  calcPension();
+  calcEstimate();
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,569 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>실업급여 · 내일배움카드 계산기 | Smart Biz 무료 계산기</title>
+<meta name="description" content="퇴직 전 월급·만 나이·고용보험 가입기간으로 2026~2027 실업급여(구직급여) 1일 상·하한 적용 예상액과 소정급여일수·총액을 계산하고, 국민내일배움카드 자부담·훈련수당을 안내합니다.">
+<link rel="canonical" href="https://pmpdoit73-lang.github.io/smartbiz-calc/unemployment.html">
+<style>
+:root{
+  --navy:#0f1b2e; --navy-2:#16263f; --navy-3:#1e3350;
+  --gold:#d4af37; --gold-soft:#f0e2b0; --gold-deep:#9a7b16;
+  --paper:#f8f6f1; --card:#ffffff; --ink:#16223a; --muted:#5b6678; --line:#e4dfd3;
+  --ok:#1f6e43; --warn:#9a4a12; --err:#a32626;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;font-family:"Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;background:var(--paper);color:var(--ink);font-size:18px;line-height:1.7;word-break:keep-all}
+a{color:inherit}
+button,input,select{font-family:inherit}
+.site-header{background:var(--navy);color:#fff;position:sticky;top:0;z-index:50;border-bottom:2px solid var(--gold)}
+.header-inner{max-width:1080px;margin:0 auto;padding:14px 20px;display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:#fff;font-weight:800;font-size:20px;letter-spacing:.02em}
+.brand .mark{width:38px;height:38px;border-radius:10px;background:var(--gold);color:var(--navy);display:grid;place-items:center;font-weight:900;font-size:19px}
+.brand small{display:block;font-size:12px;color:var(--gold-soft);font-weight:600;letter-spacing:.05em;line-height:1.3}
+.header-spacer{flex:1}
+.header-link{display:inline-flex;align-items:center;gap:6px;text-decoration:none;font-size:15px;font-weight:700;color:var(--navy);background:var(--gold);padding:9px 16px;border-radius:999px;white-space:nowrap;min-height:44px}
+.header-link:hover{background:#e6c451}
+.hero{background:linear-gradient(135deg,var(--navy) 0%,var(--navy-2) 55%,var(--navy-3) 100%);color:#fff;padding:40px 20px 38px}
+.hero-inner{max-width:1080px;margin:0 auto}
+.eyebrow{display:inline-block;font-size:14px;font-weight:700;letter-spacing:.08em;color:var(--gold);border:1px solid rgba(212,175,55,.55);border-radius:999px;padding:4px 14px;margin-bottom:14px}
+.hero h1{margin:0 0 12px;font-size:36px;line-height:1.3;letter-spacing:-.02em}
+.hero h1 em{color:var(--gold);font-style:normal}
+.hero p{margin:0;color:#c7d2e0;font-size:18px;max-width:800px}
+.wrap{max-width:1080px;margin:0 auto;padding:28px 20px 10px}
+.tabs{display:flex;gap:10px;background:#ece8dd;border-radius:16px;padding:6px;margin-bottom:20px;flex-wrap:wrap}
+.tab{flex:1 1 220px;border:0;background:transparent;border-radius:12px;font-size:19px;font-weight:800;color:var(--muted);padding:14px 12px;cursor:pointer;min-height:56px}
+.tab[aria-selected="true"]{background:var(--navy);color:var(--gold-soft);box-shadow:0 4px 12px rgba(15,27,46,.18)}
+.calc{background:var(--card);border:1px solid var(--line);border-radius:20px;box-shadow:0 8px 26px rgba(15,27,46,.07);padding:28px 26px}
+.calc h2{margin:0 0 6px;font-size:24px;color:var(--navy);letter-spacing:-.01em}
+.calc .sub{margin:0 0 20px;color:var(--muted);font-size:16px}
+.panel[hidden]{display:none}
+.field{margin-bottom:18px}
+.field label,.field .label{display:block;font-weight:800;font-size:18px;margin-bottom:8px;color:var(--navy)}
+.hint{font-size:15px;color:var(--muted);margin-top:6px}
+.input-money{display:flex;align-items:center;gap:10px;background:#fff;border:2px solid #cfd5e0;border-radius:14px;padding:4px 14px;transition:border-color .15s}
+.input-money:focus-within{border-color:var(--gold);box-shadow:0 0 0 4px rgba(212,175,55,.18)}
+.input-money input{flex:1;border:0;outline:0;font-size:24px;font-weight:800;color:var(--navy);padding:11px 0;min-width:0;text-align:right;line-height:1.2;background:transparent}
+.input-money .unit{font-size:18px;font-weight:700;color:var(--muted);flex:0 0 auto}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+select.big{width:100%;font-size:19px;font-weight:700;color:var(--navy);padding:13px 14px;border-radius:14px;border:2px solid #cfd5e0;background:#fff;min-height:56px}
+select.big:focus{outline:none;border-color:var(--gold);box-shadow:0 0 0 4px rgba(212,175,55,.18)}
+.chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:10px}
+.chip{border:1.5px solid #cfd5e0;background:#fff;color:var(--navy);font-size:16px;font-weight:700;border-radius:999px;padding:8px 16px;cursor:pointer;min-height:44px}
+.chip:hover{border-color:var(--gold);background:#fffbf0}
+.result{margin-top:24px;background:var(--navy);color:#fff;border-radius:20px;padding:26px 24px;box-shadow:0 10px 26px rgba(15,27,46,.18)}
+.result .r-head{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:10px}
+.result .r-head h3{margin:0;font-size:20px;color:var(--gold-soft);letter-spacing:.02em}
+.result .r-head span{font-size:14px;color:#9fb0c7}
+.big{font-size:42px;font-weight:900;line-height:1.2;letter-spacing:-.02em;color:#fff}
+.big .unit{font-size:22px;font-weight:700;color:var(--gold-soft);margin-left:4px}
+.big-label{font-size:15px;color:#9fb0c7;margin-bottom:2px}
+.badge{display:inline-block;margin-top:10px;font-size:15px;font-weight:800;border-radius:999px;padding:4px 14px}
+.badge.ok{background:#1f6e43;color:#eafff2}
+.badge.warn{background:#8a4b12;color:#fff3df}
+.badge.no{background:#7a2a2a;color:#ffecec}
+.rows{margin-top:16px;border-top:1px solid rgba(255,255,255,.14);padding-top:12px}
+.row{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:8px 0;font-size:17px;color:#c7d2e0;border-bottom:1px dashed rgba(255,255,255,.12)}
+.row:last-child{border-bottom:0}
+.row b{color:#fff;font-size:19px;white-space:nowrap}
+.row.total b{color:var(--gold);font-size:23px}
+.note-line{margin-top:12px;font-size:15px;color:#9fb0c7;line-height:1.65}
+.actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:18px}
+.btn{border:0;border-radius:14px;font-size:18px;font-weight:800;padding:14px 22px;cursor:pointer;min-height:54px;flex:1 1 160px}
+.btn-gold{background:var(--gold);color:var(--navy)}
+.btn-gold:hover{background:#e6c451}
+.btn-ghost{background:transparent;color:#fff;border:2px solid rgba(255,255,255,.4)}
+.btn-ghost:hover{border-color:var(--gold);color:var(--gold-soft)}
+.info{margin-top:24px;background:#fffdf6;border:1px solid #eddfb2;border-left:6px solid var(--gold);border-radius:14px;padding:20px 22px;font-size:16px;color:#4c4a40}
+.info h3{margin:0 0 8px;font-size:19px;color:var(--navy)}
+.info ul{margin:0;padding-left:20px}
+.info li{margin:6px 0}
+.info table{width:100%;border-collapse:collapse;margin:10px 0 6px;font-size:15.5px;background:#fff}
+.info th,.info td{border:1px solid #e3d9bb;padding:8px 10px;text-align:left}
+.info th{background:#f6efd9;color:var(--navy)}
+.links{display:flex;gap:12px;flex-wrap:wrap;margin:26px 0 6px}
+.link-btn{flex:1 1 220px;text-align:center;text-decoration:none;background:var(--navy);color:var(--gold-soft);font-weight:800;border-radius:14px;padding:15px 18px;font-size:17px;min-height:54px;display:flex;align-items:center;justify-content:center}
+.link-btn:hover{background:var(--navy-3)}
+.link-btn.outline{background:#fff;color:var(--navy);border:2px solid var(--line)}
+.link-btn.outline:hover{border-color:var(--gold)}
+.site-footer{margin-top:40px;background:var(--navy);color:#94a3b8;padding:26px 20px 30px;font-size:15px}
+.footer-inner{max-width:1080px;margin:0 auto;display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between}
+.site-footer a{color:var(--gold-soft);font-weight:700;text-decoration:none}
+@media (max-width:640px){
+  body{font-size:17px}
+  .hero{padding:30px 18px 28px}
+  .hero h1{font-size:28px}
+  .hero p{font-size:16px}
+  .wrap{padding:20px 14px 8px}
+  .calc{padding:22px 18px;border-radius:16px}
+  .result{padding:22px 18px;border-radius:16px}
+  .big{font-size:33px}
+  .grid2{grid-template-columns:1fr}
+  .tab{font-size:17px;padding:12px 8px}
+  .header-inner{padding:12px 14px}
+  .brand{font-size:18px}
+  .header-link{font-size:14px;padding:8px 12px}
+  .input-money input{font-size:22px}
+  .row{font-size:16px}
+  .row b{font-size:17px}
+}
+</style>
+</head>
+<body>
+<header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="index.html" aria-label="Smart Biz 무료 계산기 홈으로 이동">
+      <span class="mark">SB</span>
+      <span>Smart Biz<small>무료 계산기</small></span>
+    </a>
+    <span class="header-spacer"></span>
+    <a class="header-link" href="https://smartbiz-kr.blogspot.com/">← Smart Biz 블로그</a>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="hero-inner">
+    <span class="eyebrow">2027년 상·하한 확정 반영 · 2026.12.31 확인</span>
+    <h1>실업급여 · 내일배움카드<br><em>계산기</em></h1>
+    <p>퇴직 전 월급과 나이, 고용보험 가입기간으로 예상 실업급여를 계산하고, 국민내일배움카드의 자부담 비율과 훈련수당을 확인해 보세요.</p>
+  </div>
+</section>
+
+<main class="wrap">
+  <div class="tabs" role="tablist" aria-label="계산기 선택">
+    <button class="tab" role="tab" id="tab-unemp" aria-selected="true" aria-controls="panel-unemp" type="button">① 실업급여 모의 계산</button>
+    <button class="tab" role="tab" id="tab-card" aria-selected="false" aria-controls="panel-card" type="button">② 내일배움카드 자부담·수당</button>
+  </div>
+
+  <!-- ============ TAB 1: 실업급여 ============ -->
+  <section class="calc panel" id="panel-unemp" role="tabpanel" aria-labelledby="tab-unemp">
+    <h2>실업급여(구직급여) 모의 계산</h2>
+    <p class="sub">이직일(마지막 근무일) 기준으로 상한·하한이 정해집니다. 2026년 이직과 2027년 이직을 나눠 선택할 수 있습니다.</p>
+
+    <div class="grid2">
+      <div class="field">
+        <label for="when">이직(퇴사) 시점</label>
+        <select id="when" class="big">
+          <option value="2027">2027년 1월 1일 이후 이직</option>
+          <option value="2026">2026년 12월 31일까지 이직</option>
+        </select>
+        <p class="hint" id="when-hint">2027년: 하한 68,480원(8시간) · 상한 70,568원</p>
+      </div>
+      <div class="field">
+        <label for="wage">퇴직 전 월급 (세전, 최근 3개월 평균)</label>
+        <div class="input-money"><input id="wage" type="text" inputmode="numeric" value="3,000,000"><span class="unit">원</span></div>
+        <p class="hint">상여금·수당 포함, 세전 금액 기준</p>
+      </div>
+      <div class="field">
+        <label for="age">만 나이 (이직일 현재)</label>
+        <div class="input-money"><input id="age" type="number" inputmode="numeric" min="15" max="99" value="45"><span class="unit">세</span></div>
+        <p class="hint">50세 이상이면 소정급여일수가 늘어납니다(장애인 포함)</p>
+      </div>
+      <div class="field">
+        <label for="hours">1일 소정근로시간</label>
+        <select id="hours" class="big">
+          <option value="8" selected>8시간 (전일제)</option>
+          <option value="7">7시간</option>
+          <option value="6">6시간</option>
+          <option value="5">5시간</option>
+          <option value="4">4시간 이하</option>
+        </select>
+        <p class="hint">하한액은 근무시간에 비례합니다</p>
+      </div>
+    </div>
+
+    <div class="field">
+      <label for="insured">고용보험 가입기간 (개월)</label>
+      <div class="input-money"><input id="insured" type="number" inputmode="numeric" min="0" max="600" value="36"><span class="unit">개월</span></div>
+      <div class="chips" role="group" aria-label="가입기간 예시">
+        <button type="button" class="chip" data-m="6">6개월</button>
+        <button type="button" class="chip" data-m="12">1년</button>
+        <button type="button" class="chip" data-m="36">3년</button>
+        <button type="button" class="chip" data-m="60">5년</button>
+        <button type="button" class="chip" data-m="120">10년</button>
+      </div>
+      <p class="hint">이직 전 18개월 중 피보험단위기간 180일 이상이어야 수급 자격이 생깁니다(약 6개월).</p>
+    </div>
+
+    <div class="result" aria-live="polite">
+      <div class="r-head">
+        <h3>예상 1일 구직급여</h3>
+        <span id="unemp-basis">2027년 이직 기준</span>
+      </div>
+      <div class="big-label" id="unemp-big-label">기초일액의 60% · 상·하한 적용</div>
+      <div class="big"><span id="unemp-daily">0</span><span class="unit">원</span></div>
+      <span class="badge ok" id="unemp-badge">상·하한 범위 안</span>
+
+      <div class="rows">
+        <div class="row"><span>1일 기초일액 (3개월 임금 ÷ 91.25일)</span><b id="unemp-base">0원</b></div>
+        <div class="row"><span>1일 상한액</span><b id="unemp-cap">0원</b></div>
+        <div class="row"><span>1일 하한액 (최저임금 × 80% × 시간)</span><b id="unemp-floor">0원</b></div>
+        <div class="row"><span>소정급여일수</span><b id="unemp-days">0일</b></div>
+        <div class="row"><span>월 환산 (30일 기준)</span><b id="unemp-month">0원</b></div>
+        <div class="row total"><span>총 예상 지급액 (대기기간 7일 제외)</span><b id="unemp-total">0원</b></div>
+      </div>
+      <p class="note-line" id="unemp-note"></p>
+
+      <div class="actions">
+        <button type="button" class="btn btn-gold" id="unemp-copy">결과 복사</button>
+        <button type="button" class="btn btn-ghost" id="unemp-reset">초기화</button>
+      </div>
+    </div>
+
+    <div class="info">
+      <h3>2026~2027 실업급여 기준</h3>
+      <table>
+        <thead><tr><th>구분</th><th>2026년 이직</th><th>2027년 이직</th></tr></thead>
+        <tbody>
+          <tr><td>최저임금(시간급)</td><td>10,320원</td><td>10,700원</td></tr>
+          <tr><td>1일 하한액 (8시간)</td><td>66,048원</td><td>68,480원</td></tr>
+          <tr><td>1일 상한액</td><td>68,100원 (기초일액 113,500원)</td><td>70,568원 (기초일액 117,614원)</td></tr>
+        </tbody>
+      </table>
+      <ul>
+        <li><b>2027년 상한·하한</b>: 최저임금 10,700원(고용노동부 고시 제2026-60호)으로 하한은 68,480원으로 확정됐고, 고용보험법 시행령 개정(대통령령 제37052호, 2026.12.31 공포)으로 상한액이 하한액의 103%인 <b>70,568원</b>이 됐습니다.</li>
+        <li><b>계산식</b>: 1일 구직급여 = 기초일액 × 60%를 기본으로 하되, 상한액을 넘으면 상한액, 하한액보다 적으면 하한액을 지급합니다. 기초일액은 이직 전 3개월 평균임금입니다(이 계산기는 3개월 ≈ 91.25일로 단순 계산).</li>
+        <li><b>소정급여일수</b>: 가입기간·나이에 따라 120~270일. 50세 이상 또는 장애인은 더 길게 받습니다(아래 표).</li>
+        <li><b>수급 요건</b>: 이직일 이전 18개월 중 피보험단위기간 180일 이상, 비자발적 이직, 재취업 활동 등. 실업 신고 후 7일은 대기기간으로 지급되지 않으며, 수급기간은 이직일 다음 날부터 12개월입니다.</li>
+        <li><b>참고</b>: 2027년부터 실업급여 계정 보험료율이 1.8% → 2.0%(노사 각 1.0%)로 오르고, 고용보험 적용 기준이 월 보수 80만 원 이상으로 바뀝니다.</li>
+      </ul>
+      <table>
+        <thead><tr><th>피보험기간</th><th>50세 미만</th><th>50세 이상·장애인</th></tr></thead>
+        <tbody>
+          <tr><td>1년 미만</td><td>120일</td><td>120일</td></tr>
+          <tr><td>1년 이상 3년 미만</td><td>150일</td><td>180일</td></tr>
+          <tr><td>3년 이상 5년 미만</td><td>180일</td><td>210일</td></tr>
+          <tr><td>5년 이상 10년 미만</td><td>210일</td><td>240일</td></tr>
+          <tr><td>10년 이상</td><td>240일</td><td>270일</td></tr>
+        </tbody>
+      </table>
+      <p style="margin:8px 0 0;font-size:14px;color:#6d6652">※ 모의 계산 참고용입니다. 실제 수급 자격·금액은 고용24 및 관할 고용센터에서 확인하세요.</p>
+    </div>
+  </section>
+
+  <!-- ============ TAB 2: 내일배움카드 ============ -->
+  <section class="calc panel" id="panel-card" role="tabpanel" aria-labelledby="tab-card" hidden>
+    <h2>국민내일배움카드 자부담 · 훈련수당 간이 안내</h2>
+    <p class="sub">훈련비 지원 한도는 5년간 300만 원(일부 대상 200만 원 추가, 최대 500만 원)입니다. 과정 유형과 훈련생 유형에 따라 자부담이 달라집니다.</p>
+
+    <div class="grid2">
+      <div class="field">
+        <label for="course">과정 유형</label>
+        <select id="course" class="big">
+          <option value="general">일반 직종 훈련 (취업률별 15~55% 자부담)</option>
+          <option value="kdt">K-디지털 트레이닝 (90% 이상 지원)</option>
+          <option value="special">국가기간·산업구조변화 특화훈련 (90% 이상 지원)</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="region">훈련 지역</label>
+        <select id="region" class="big">
+          <option value="metro">수도권</option>
+          <option value="non">비수도권</option>
+          <option value="low">인구감소지역</option>
+        </select>
+        <p class="hint">2027년부터 비수도권 KDT 참여자는 자부담 면제·특별훈련수당 인상</p>
+      </div>
+      <div class="field">
+        <label for="trainee">훈련생 유형</label>
+        <select id="trainee" class="big">
+          <option value="normal">일반 훈련생</option>
+          <option value="eitc">근로장려금 수급자 (자부담 50% 경감)</option>
+          <option value="special">특별계층 · 국민취업지원 Ⅰ유형 등 (자부담 0~20%)</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="rate">직종평균 취업률 구간 (일반 과정)</label>
+        <select id="rate" class="big">
+          <option value="0.15">70% 이상 → 자부담 15%</option>
+          <option value="0.25">60% 이상 70% 미만 → 25%</option>
+          <option value="0.35" selected>50% 이상 60% 미만 → 35%</option>
+          <option value="0.45">40% 이상 50% 미만 → 45%</option>
+          <option value="0.55">40% 미만 → 55%</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="cost">총 훈련비</label>
+        <div class="input-money"><input id="cost" type="text" inputmode="numeric" value="1,000,000"><span class="unit">원</span></div>
+      </div>
+      <div class="field">
+        <label for="account">내일배움카드 계좌 한도</label>
+        <select id="account" class="big">
+          <option value="3000000" selected>300만 원 (기본)</option>
+          <option value="5000000">500만 원 (200만 원 추가 지원 대상)</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="result" aria-live="polite">
+      <div class="r-head">
+        <h3>예상 본인 부담액</h3>
+        <span>2026~2027년 국민내일배움카드 운영규정 기준</span>
+      </div>
+      <div class="big-label" id="card-big-label">-</div>
+      <div class="big"><span id="card-self">0</span><span class="unit">원</span></div>
+      <span class="badge ok" id="card-badge">-</span>
+
+      <div class="rows">
+        <div class="row"><span>적용 자부담률</span><b id="card-rate">-</b></div>
+        <div class="row"><span>본인 부담액</span><b id="card-self2">0원</b></div>
+        <div class="row"><span>계좌 지원액 (한도 적용)</span><b id="card-support">0원</b></div>
+        <div class="row"><span>지원 후 계좌 잔액</span><b id="card-left">0원</b></div>
+        <div class="row"><span>예상 월 훈련수당 (최대)</span><b id="card-allow">-</b></div>
+        <div class="row total"><span>총 훈련비</span><b id="card-cost2">0원</b></div>
+      </div>
+      <p class="note-line" id="card-note"></p>
+
+      <div class="actions">
+        <button type="button" class="btn btn-gold" id="card-copy">결과 복사</button>
+        <button type="button" class="btn btn-ghost" id="card-reset">초기화</button>
+      </div>
+    </div>
+
+    <div class="info">
+      <h3>국민내일배움카드 (2026~2027) 핵심 정리</h3>
+      <ul>
+        <li><b>지원 한도</b>: 계좌 발급일부터 5년간 <b>300만 원</b>. 기간제·파견·단시간·일용근로자, 기초생활수급자·차상위·장애인·한부모·자립준비청년 등은 200만 원 추가(총 500만 원 한도). K-디지털 크레딧은 1회 50만 원 추가.</li>
+        <li><b>일반 훈련 자부담</b>: 직종평균 취업률(3년 평균)에 따라 정부승인 훈련비의 15~55%(지원율 85~45%). 저소득층·장애인·한부모 등 특별계층과 국민취업지원 Ⅰ유형은 자부담 0~20%, 근로장려금 수급자는 50% 경감됩니다.</li>
+        <li><b>특화훈련</b>: 국가기간·전략산업직종, K-디지털 트레이닝, 산업구조변화대응 등 특화훈련은 계좌 유효기간 중 1회에 한해 훈련비의 90% 이상을 지원하고 훈련생 부담은 최대 60만 원(300만 원 이하 10%, 600만 원 이하 30만 원 등)입니다. 2027년부터 비수도권 KDT 참여자는 자부담이 면제됩니다.</li>
+        <li><b>훈련장려금</b>: 140시간 이상 과정, 단위기간 출석률 80% 이상인 실업자·15시간 미만 근로자 등에게 지급. 훈련시간 5시간 이상 1일 5,800원(월 최대 11만 6천 원), 5시간 미만 1일 2,500원(월 최대 5만 원). 특화훈련(KDT·국가기간 등)은 2026년부터 월 최대 20만 원으로 확대됐습니다.</li>
+        <li><b>특별훈련수당</b>(350시간 이상 특화훈련 등): 2026년 기준 수도권 월 10만 원, 비수도권 월 20만 원, 인구감소지역 월 30만 원. 2027년에는 비수도권 30만 원·인구감소지역 50만 원(기업·대학·혁신훈련기관 등), AI 캠퍼스는 비수도권 50만·인구감소지역 80만 원으로 인상됩니다.</li>
+        <li><b>참고</b>: 과정별 실제 자부담률·지원액은 고용24의 훈련과정 상세 화면과 관할 고용센터 안내가 우선합니다.</li>
+      </ul>
+      <p style="margin:8px 0 0;font-size:14px;color:#6d6652">※ 모의 계산 참고용입니다. 정확한 금액은 고용24(work24.go.kr)·국민내일배움카드 운영규정·고용센터에서 확인하세요.</p>
+    </div>
+  </section>
+
+  <nav class="links" aria-label="관련 링크">
+    <a class="link-btn outline" href="index.html">← 다른 계산기 보기</a>
+    <a class="link-btn" href="https://smartbiz-kr.blogspot.com/">Smart Biz 블로그 글 보기 →</a>
+  </nav>
+</main>
+
+<footer class="site-footer">
+  <div class="footer-inner">
+    <span>© Smart Biz 무료 계산기 · 모의 계산 참고용 (정확한 금액은 고용24 확인)</span>
+    <span><a href="index.html">전체 계산기 보기</a></span>
+  </div>
+</footer>
+
+<script>
+(function(){
+  function num(el){ return Number(String(el.value).replace(/[^0-9]/g,'')) || 0; }
+  function fmt(n){ return Math.round(n).toLocaleString('ko-KR'); }
+  function won(n){ return fmt(n) + '원'; }
+  function commaInput(el){
+    el.addEventListener('input', function(){
+      var d = String(el.value).replace(/[^0-9]/g,'');
+      el.value = d ? Number(d).toLocaleString('ko-KR') : '';
+    });
+  }
+
+  /* ---------- Tabs ---------- */
+  var tabs = [document.getElementById('tab-unemp'), document.getElementById('tab-card')];
+  var panels = [document.getElementById('panel-unemp'), document.getElementById('panel-card')];
+  tabs.forEach(function(t, i){
+    t.addEventListener('click', function(){
+      tabs.forEach(function(tt, j){
+        tt.setAttribute('aria-selected', i===j ? 'true' : 'false');
+        panels[j].hidden = (i!==j);
+      });
+    });
+  });
+
+  /* ---------- TAB 1: 실업급여 ---------- */
+  var wage = document.getElementById('wage');
+  commaInput(wage);
+  var when = document.getElementById('when');
+  var age = document.getElementById('age');
+  var hoursSel = document.getElementById('hours');
+  var insured = document.getElementById('insured');
+
+  var RULES = {
+    '2026': { label:'2026년 이직 기준', minWage:10320, baseCap:113500, cap:68100 },
+    '2027': { label:'2027년 이직 기준', minWage:10700, baseCap:117614, cap:70568 }
+  };
+
+  function daysFor(months, ageVal){
+    var senior = ageVal >= 50;
+    if(months < 12) return 120;
+    if(months < 36) return senior ? 180 : 150;
+    if(months < 60) return senior ? 210 : 180;
+    if(months < 120) return senior ? 240 : 210;
+    return senior ? 270 : 240;
+  }
+
+  function calcUnemp(){
+    var r = RULES[when.value];
+    var w = num(wage);
+    var ageVal = Number(age.value) || 0;
+    var h = Number(hoursSel.value);
+    var months = Number(insured.value) || 0;
+
+    document.getElementById('when-hint').textContent = when.value === '2027'
+      ? '2027년: 하한 68,480원(8시간) · 상한 70,568원'
+      : '2026년: 하한 66,048원(8시간) · 상한 68,100원';
+
+    var rawBase = w * 3 / 91.25;
+    var base = Math.min(rawBase, r.baseCap);
+    var floor = r.minWage * 0.8 * h;
+    var sixty = base * 0.6;
+    var daily = Math.max(floor, Math.min(r.cap, sixty));
+    daily = Math.floor(daily);
+    var days = daysFor(months, ageVal);
+    var total = daily * days;
+    var monthAmt = daily * 30;
+
+    var which = '상·하한 범위 안';
+    var badgeClass = 'badge ok';
+    if(sixty < floor){ which = '하한액 적용'; badgeClass = 'badge warn'; }
+    else if(sixty > r.cap){ which = '상한액 적용'; badgeClass = 'badge warn'; }
+
+    document.getElementById('unemp-basis').textContent = r.label;
+    document.getElementById('unemp-daily').textContent = fmt(daily);
+    document.getElementById('unemp-base').textContent = won(Math.floor(rawBase)) + (rawBase > r.baseCap ? ' → 상한 ' + won(r.baseCap) : '');
+    document.getElementById('unemp-cap').textContent = won(r.cap);
+    document.getElementById('unemp-floor').textContent = won(Math.floor(floor)) + ' (' + h + '시간)';
+    document.getElementById('unemp-days').textContent = days + '일 (' + (ageVal >= 50 ? '50세 이상' : '50세 미만') + ' · ' + months + '개월)';
+    document.getElementById('unemp-month').textContent = won(monthAmt);
+    document.getElementById('unemp-total').textContent = won(total);
+    var badge = document.getElementById('unemp-badge');
+    badge.className = badgeClass; badge.textContent = which;
+    document.getElementById('unemp-big-label').textContent = '기초일액의 60% · ' + which;
+
+    var notes = [];
+    if(months < 6) notes.push('가입기간이 6개월(180일) 미만이면 수급 요건을 채우지 못할 수 있습니다.');
+    if(days === 120 && months < 12) notes.push('가입기간 1년 미만은 소정급여일수 120일이 적용됩니다.');
+    notes.push('실업 신고 후 7일 대기기간과 마지막 1일(또는 2일)은 지급되지 않을 수 있어 실제 총액은 조금 적을 수 있습니다.');
+    notes.push('이직 사유가 비자발적이어야 하며, 고용센터의 수급자격 심사로 확정됩니다.');
+    document.getElementById('unemp-note').textContent = notes.join(' ');
+
+    window.__unempCopy = '[' + r.label + ' 실업급여 모의 계산]\n' +
+      '퇴직 전 월급: ' + won(w) + ' / 만 ' + ageVal + '세 / 가입기간 ' + months + '개월 / 1일 ' + h + '시간\n' +
+      '기초일액: ' + won(Math.floor(rawBase)) + ' (상한 ' + won(r.baseCap) + ')\n' +
+      '1일 구직급여: ' + won(daily) + ' (' + which + ')\n' +
+      '상한 ' + won(r.cap) + ' / 하한 ' + won(Math.floor(floor)) + '\n' +
+      '소정급여일수: ' + days + '일 · 월 환산 ' + won(monthAmt) + '\n' +
+      '총 예상액: ' + won(total) + '\n' +
+      '* Smart Biz 무료 계산기 모의 계산 참고용';
+  }
+  wage.addEventListener('input', calcUnemp);
+  [when, age, hoursSel, insured].forEach(function(el){ el.addEventListener('input', calcUnemp); el.addEventListener('change', calcUnemp); });
+  Array.prototype.forEach.call(document.querySelectorAll('.chip[data-m]'), function(b){
+    b.addEventListener('click', function(){ insured.value = b.dataset.m; calcUnemp(); });
+  });
+  document.getElementById('unemp-reset').addEventListener('click', function(){
+    wage.value = '3,000,000'; when.value = '2027'; age.value = '45'; hoursSel.value = '8'; insured.value = '36'; calcUnemp();
+  });
+  document.getElementById('unemp-copy').addEventListener('click', function(){ copyText(this, window.__unempCopy); });
+
+  /* ---------- TAB 2: 내일배움카드 ---------- */
+  var courseSel = document.getElementById('course');
+  var regionSel = document.getElementById('region');
+  var traineeSel = document.getElementById('trainee');
+  var rateSel = document.getElementById('rate');
+  var costEl = document.getElementById('cost');
+  commaInput(costEl);
+  var accountSel = document.getElementById('account');
+
+  function calcCard(){
+    var course = courseSel.value;
+    var region = regionSel.value;
+    var trainee = traineeSel.value;
+    var baseRate = Number(rateSel.value);
+    var cost = num(costEl);
+    var limit = Number(accountSel.value);
+
+    var rate, self, support, badgeText, badgeClass, label, allowance, note;
+
+    if(course === 'general'){
+      rateSel.disabled = false;
+      if(trainee === 'eitc') rate = baseRate * 0.5;
+      else if(trainee === 'special') rate = baseRate * 0.2;
+      else rate = baseRate;
+      self = cost * rate;
+      support = cost - self;
+      if(support > limit){ self += (support - limit); support = limit; }
+      badgeText = '일반 훈련'; badgeClass = 'badge ok';
+      label = '일반 직종 훈련 · 자부담률 ' + (Math.round(rate*1000)/10) + '%';
+      allowance = '월 최대 116,000원 (5시간 이상, 월 50,000원은 5시간 미만)';
+      note = '훈련장려금은 140시간 이상 과정, 출석률 80% 이상인 실업자·15시간 미만 근로자 등에게 지급됩니다. 실제 자부담률은 과정의 직종평균 취업률과 고용24 안내에 따라 달라집니다.';
+    } else {
+      rateSel.disabled = true;
+      // 특화훈련: 90% 이상 지원, 훈련생 부담 최대 60만 원 (2026년 개편)
+      var specialSelf;
+      if(cost <= 3000000) specialSelf = cost * 0.10;
+      else if(cost <= 6000000) specialSelf = 300000;
+      else if(cost <= 12000000) specialSelf = 400000;
+      else if(cost <= 18000000) specialSelf = 500000;
+      else specialSelf = 600000;
+      if(trainee === 'special') specialSelf = 0;
+      // 2027년 비수도권 KDT 자부담 면제
+      if(course === 'kdt' && region !== 'metro') specialSelf = 0;
+
+      rate = cost > 0 ? specialSelf / cost : 0;
+      self = specialSelf;
+      support = cost - self;
+      if(support > limit){ self += (support - limit); support = limit; }
+      badgeText = course === 'kdt' ? 'K-디지털 트레이닝' : '특화훈련';
+      badgeClass = 'badge ok';
+      label = (course === 'kdt' ? 'K-디지털 트레이닝' : '국가기간·산업구조변화 특화훈련') + ' · 훈련비 90% 이상 지원 (자부담 최대 60만 원)';
+      if(course === 'kdt' && region !== 'metro') label += ' · 비수도권 자부담 면제(2027)';
+      allowance = '훈련장려금 월 최대 200,000원 + 특별훈련수당 별도';
+      note = '특화훈련은 계좌 유효기간 중 해당 유형 1회에 한해 우대 지원됩니다. 특별훈련수당은 350시간 이상 과정 등 요건을 충족할 때 지역별로 수도권 월 10만 원, 비수도권 월 20만 원, 인구감소지역 월 30만 원(2027년 비수도권 30만·인구감소지역 50만 원 등 인상)이 지급됩니다.';
+    }
+
+    if(cost <= 0){ note = '총 훈련비를 입력해 주세요.'; }
+
+    document.getElementById('card-self').textContent = fmt(self);
+    document.getElementById('card-self2').textContent = won(self);
+    document.getElementById('card-support').textContent = won(support);
+    document.getElementById('card-left').textContent = won(Math.max(0, limit - support));
+    document.getElementById('card-allow').textContent = allowance;
+    document.getElementById('card-cost2').textContent = won(cost);
+    document.getElementById('card-rate').textContent = (Math.round(rate*1000)/10) + '%';
+    document.getElementById('card-big-label').textContent = label;
+    document.getElementById('card-note').textContent = note;
+    var badge = document.getElementById('card-badge');
+    badge.className = badgeClass; badge.textContent = badgeText;
+
+    window.__cardCopy = '[국민내일배움카드 자부담 간이 계산]\n' +
+      '과정: ' + (course === 'general' ? '일반 직종 훈련' : course === 'kdt' ? 'K-디지털 트레이닝' : '국가기간·산업구조변화 특화훈련') + ' / 지역: ' + regionSel.options[regionSel.selectedIndex].text + '\n' +
+      '총 훈련비: ' + won(cost) + ' / 계좌 한도: ' + won(limit) + '\n' +
+      '적용 자부담률: ' + (Math.round(rate*1000)/10) + '%\n' +
+      '본인 부담액: ' + won(self) + ' / 계좌 지원액: ' + won(support) + ' / 지원 후 잔액: ' + won(Math.max(0, limit - support)) + '\n' +
+      '예상 월 훈련수당(최대): ' + allowance + '\n' +
+      '* Smart Biz 무료 계산기 모의 계산 참고용 (고용24 확인)';
+  }
+  [courseSel, regionSel, traineeSel, rateSel, accountSel].forEach(function(el){
+    el.addEventListener('change', calcCard);
+  });
+  costEl.addEventListener('input', calcCard);
+  document.getElementById('card-reset').addEventListener('click', function(){
+    courseSel.value = 'general'; regionSel.value = 'metro'; traineeSel.value = 'normal'; rateSel.value = '0.35';
+    costEl.value = '1,000,000'; accountSel.value = '3000000'; calcCard();
+  });
+  document.getElementById('card-copy').addEventListener('click', function(){ copyText(this, window.__cardCopy); });
+
+  /* ---------- Copy ---------- */
+  function copyText(btn, txt){
+    txt = txt || '';
+    function done(){ var old = btn.textContent; btn.textContent = '복사됨 ✓'; setTimeout(function(){ btn.textContent = old; }, 1600); }
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(txt).then(done).catch(function(){ fallback(txt, done); });
+    } else fallback(txt, done);
+  }
+  function fallback(txt, cb){
+    var ta = document.createElement('textarea'); ta.value = txt; ta.style.position='fixed'; ta.style.opacity='0';
+    document.body.appendChild(ta); ta.select(); try{ document.execCommand('copy'); }catch(e){}
+    document.body.removeChild(ta); cb();
+  }
+
+  calcUnemp();
+  calcCard();
+})();
+</script>
+</body>
+</html>

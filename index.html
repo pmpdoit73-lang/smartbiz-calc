@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Smart Biz 무료 계산기 5종 | 설치 없이 바로 쓰는 생활·부업 계산기</title>
+<meta name="description" content="2027 프리랜서 실수령액, 연말정산·근로장려금, 실업급여·내일배움카드, 국민연금 노후 생활비, 크몽 수수료·AI 구독료 부업 순수익까지. Smart Biz 무료 계산기 5종을 설치 없이 브라우저에서 바로 계산하세요.">
+<link rel="canonical" href="https://pmpdoit73-lang.github.io/smartbiz-calc/">
+<style>
+:root{
+  --navy:#0f1b2e; --navy-2:#16263f; --navy-3:#1e3350;
+  --gold:#d4af37; --gold-soft:#f0e2b0; --gold-deep:#9a7b16;
+  --paper:#f8f6f1; --card:#ffffff; --ink:#16223a; --muted:#5b6678; --line:#e4dfd3;
+  --ok:#1f6e43; --warn:#9a4a12; --err:#a32626;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;font-family:"Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;background:var(--paper);color:var(--ink);font-size:18px;line-height:1.7;word-break:keep-all}
+a{color:inherit}
+button,input,select{font-family:inherit}
+.site-header{background:var(--navy);color:#fff;position:sticky;top:0;z-index:50;border-bottom:2px solid var(--gold)}
+.header-inner{max-width:1080px;margin:0 auto;padding:14px 20px;display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:#fff;font-weight:800;font-size:20px;letter-spacing:.02em}
+.brand .mark{width:38px;height:38px;border-radius:10px;background:var(--gold);color:var(--navy);display:grid;place-items:center;font-weight:900;font-size:19px}
+.brand small{display:block;font-size:12px;color:var(--gold-soft);font-weight:600;letter-spacing:.05em;line-height:1.3}
+.header-spacer{flex:1}
+.header-link{display:inline-flex;align-items:center;gap:6px;text-decoration:none;font-size:15px;font-weight:700;color:var(--navy);background:var(--gold);padding:9px 16px;border-radius:999px;white-space:nowrap;min-height:44px}
+.header-link:hover{background:#e6c451}
+.hero{background:linear-gradient(135deg,var(--navy) 0%,var(--navy-2) 55%,var(--navy-3) 100%);color:#fff;padding:48px 20px 44px}
+.hero-inner{max-width:1080px;margin:0 auto}
+.eyebrow{display:inline-block;font-size:14px;font-weight:700;letter-spacing:.08em;color:var(--gold);border:1px solid rgba(212,175,55,.55);border-radius:999px;padding:4px 14px;margin-bottom:16px}
+.hero h1{margin:0 0 14px;font-size:40px;line-height:1.28;letter-spacing:-.02em}
+.hero h1 em{color:var(--gold);font-style:normal}
+.hero p{margin:0;color:#c7d2e0;font-size:19px;max-width:780px}
+.wrap{max-width:1080px;margin:0 auto;padding:32px 20px 10px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:22px}
+.card{display:flex;flex-direction:column;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:26px 24px 24px;box-shadow:0 6px 20px rgba(15,27,46,.06);text-decoration:none;transition:transform .15s ease,box-shadow .15s ease,border-color .15s ease}
+.card:hover{transform:translateY(-3px);box-shadow:0 12px 28px rgba(15,27,46,.13);border-color:var(--gold)}
+.card .icon{width:54px;height:54px;border-radius:14px;background:var(--navy);color:var(--gold);display:grid;place-items:center;font-size:26px;margin-bottom:14px}
+.card h2{margin:0 0 8px;font-size:23px;line-height:1.35;letter-spacing:-.01em;color:var(--navy)}
+.card p{margin:0 0 14px;font-size:17px;color:var(--muted);line-height:1.65;flex:1}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}
+.tag{font-size:13px;font-weight:700;color:var(--gold-deep);background:#fbf5e2;border:1px solid #eddfb2;border-radius:999px;padding:2px 10px}
+.card .go{display:flex;align-items:center;justify-content:space-between;gap:10px;border-top:1px solid var(--line);padding-top:14px;font-size:15px;color:var(--muted)}
+.card .go strong{font-size:17px;color:var(--navy);font-weight:800}
+.card .go .arrow{color:var(--gold-deep);font-weight:800}
+.note-box{margin:34px 0 0;background:#fffdf6;border:1px solid #eddfb2;border-left:6px solid var(--gold);border-radius:14px;padding:20px 22px;font-size:16px;color:#4c4a40}
+.note-box h3{margin:0 0 8px;font-size:18px;color:var(--navy)}
+.note-box ul{margin:0;padding-left:20px}
+.note-box li{margin:4px 0}
+.site-footer{margin-top:46px;background:var(--navy);color:#94a3b8;padding:28px 20px 32px;font-size:15px}
+.footer-inner{max-width:1080px;margin:0 auto;display:flex;flex-wrap:wrap;gap:14px;align-items:center;justify-content:space-between}
+.site-footer a{color:var(--gold-soft);font-weight:700;text-decoration:none}
+.site-footer a:hover{text-decoration:underline}
+@media (max-width:640px){
+  body{font-size:17px}
+  .hero{padding:34px 18px 32px}
+  .hero h1{font-size:29px}
+  .hero p{font-size:17px}
+  .wrap{padding:24px 16px 8px}
+  .card{padding:22px 20px}
+  .header-inner{padding:12px 16px}
+  .brand{font-size:18px}
+  .header-link{font-size:14px;padding:8px 12px}
+}
+</style>
+</head>
+<body>
+<header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="https://smartbiz-kr.blogspot.com/" aria-label="Smart Biz 블로그로 이동">
+      <span class="mark">SB</span>
+      <span>Smart Biz<small>무료 계산기</small></span>
+    </a>
+    <span class="header-spacer"></span>
+    <a class="header-link" href="https://smartbiz-kr.blogspot.com/">← Smart Biz 블로그</a>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="hero-inner">
+    <span class="eyebrow">2026.12.31 기준 · 무료 · 설치 없음</span>
+    <h1>돈 계산, <em>스마트폰에서</em><br>바로 해보세요</h1>
+    <p>프리랜서 실수령액부터 연말정산·근로장려금, 실업급여, 국민연금 노후 생활비, 크몽·AI 부업 순수익까지. Smart Biz가 만든 무료 계산기 5종을 앱 설치 없이 브라우저에서 바로 사용할 수 있습니다.</p>
+  </div>
+</section>
+
+<main class="wrap">
+  <div class="grid">
+
+    <a class="card" href="freelancer.html">
+      <div class="icon" aria-hidden="true">₩</div>
+      <h2>2027 프리랜서·부업 실수령액 계산기</h2>
+      <p>계약금액을 넣으면 2026년 3.3%와 2027년 2.2% 원천징수 실수령액·차액을 나란히 비교합니다. 3.3%가 유지되는 예외 직종 토글도 들어 있습니다.</p>
+      <div class="tags"><span class="tag">원천징수 2.2%</span><span class="tag">3.3% 예외</span><span class="tag">프리랜서</span></div>
+      <div class="go"><span>기준일 2026-12-31</span><strong>바로 계산하기 <span class="arrow">→</span></strong></div>
+    </a>
+
+    <a class="card" href="yearend.html">
+      <div class="icon" aria-hidden="true">▤</div>
+      <h2>연말정산 · 근로장려금 간편 계산기</h2>
+      <p>① 카드 사용액으로 예상 소득공제액을 계산하고, ② 가구 유형·총소득·재산으로 근로장려금 지급 가능 여부와 모의 구간액을 확인합니다.</p>
+      <div class="tags"><span class="tag">카드 소득공제</span><span class="tag">근로장려금</span><span class="tag">2026년 귀속</span></div>
+      <div class="go"><span>기준일 2026-12-31</span><strong>바로 계산하기 <span class="arrow">→</span></strong></div>
+    </a>
+
+    <a class="card" href="unemployment.html">
+      <div class="icon" aria-hidden="true">✓</div>
+      <h2>실업급여 · 내일배움카드 계산기</h2>
+      <p>퇴직 전 월급·나이·고용보험 가입기간으로 1일 구직급여·소정급여일수·총 예상액을 계산하고, 국민내일배움카드 자부담·훈련수당을 안내합니다.</p>
+      <div class="tags"><span class="tag">2027 상·하한</span><span class="tag">소정급여일수</span><span class="tag">내일배움카드</span></div>
+      <div class="go"><span>기준일 2026-12-31</span><strong>바로 계산하기 <span class="arrow">→</span></strong></div>
+    </a>
+
+    <a class="card" href="pension.html">
+      <div class="icon" aria-hidden="true">◐</div>
+      <h2>국민연금 · 노후 월 생활비 분석기</h2>
+      <p>예상 국민연금·기타 연금과 희망 월 생활비의 차이를 보고, 은퇴 후 20~30년 필요한 노후자금과 매달 모아야 할 금액을 계산합니다.</p>
+      <div class="tags"><span class="tag">국민연금 산식</span><span class="tag">노후자금</span><span class="tag">수익률 0~7%</span></div>
+      <div class="go"><span>기준일 2026-12-31</span><strong>바로 계산하기 <span class="arrow">→</span></strong></div>
+    </a>
+
+    <a class="card" href="sidejob.html">
+      <div class="icon" aria-hidden="true">◆</div>
+      <h2>크몽 수수료 · AI 구독료 부업 순수익 계산기</h2>
+      <p>서비스 판매가·월 판매 건수·플랫폼 수수료·AI 툴 구독료를 넣어 월 매출, 수수료, 고정비, 순수익, 손익분기 판매 건수를 계산합니다.</p>
+      <div class="tags"><span class="tag">크몽 21.67%</span><span class="tag">AI 구독료</span><span class="tag">손익분기</span></div>
+      <div class="go"><span>기준일 2026-12-31</span><strong>바로 계산하기 <span class="arrow">→</span></strong></div>
+    </a>
+
+  </div>
+
+  <div class="note-box">
+    <h3>꼭 읽어 주세요</h3>
+    <ul>
+      <li>모든 계산기는 <strong>모의 계산 참고용</strong>입니다. 정확한 금액은 국세청(홈택스), 고용24, 국민연금공단, 각 플랫폼 공식 안내에서 확인하세요.</li>
+      <li>세율·최저임금·상한액 등 기준은 <strong>2026년 12월 31일</strong>에 확인한 공식 자료를 반영했습니다. 제도가 바뀌면 달라질 수 있습니다.</li>
+      <li>입력한 금액은 서버로 전송되지 않고, 사용 중인 브라우저 안에서만 계산됩니다.</li>
+    </ul>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="footer-inner">
+    <span>© Smart Biz · 디지털 거상의 무료 계산기</span>
+    <span><a href="https://smartbiz-kr.blogspot.com/">Smart Biz 블로그 가기 →</a></span>
+  </div>
+</footer>
+</body>
+</html>

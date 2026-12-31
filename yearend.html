@@ -1,0 +1,536 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>연말정산 · 근로장려금 간편 계산기 | Smart Biz 무료 계산기</title>
+<meta name="description" content="2026년 귀속 연말정산 신용카드·체크카드·현금영수증·전통시장·대중교통 소득공제 간이 계산과 근로장려금 자격·예상액 자가진단을 한 화면에서 계산합니다.">
+<link rel="canonical" href="https://pmpdoit73-lang.github.io/smartbiz-calc/yearend.html">
+<style>
+:root{
+  --navy:#0f1b2e; --navy-2:#16263f; --navy-3:#1e3350;
+  --gold:#d4af37; --gold-soft:#f0e2b0; --gold-deep:#9a7b16;
+  --paper:#f8f6f1; --card:#ffffff; --ink:#16223a; --muted:#5b6678; --line:#e4dfd3;
+  --ok:#1f6e43; --warn:#9a4a12; --err:#a32626;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;font-family:"Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;background:var(--paper);color:var(--ink);font-size:18px;line-height:1.7;word-break:keep-all}
+a{color:inherit}
+button,input,select{font-family:inherit}
+.site-header{background:var(--navy);color:#fff;position:sticky;top:0;z-index:50;border-bottom:2px solid var(--gold)}
+.header-inner{max-width:1080px;margin:0 auto;padding:14px 20px;display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:#fff;font-weight:800;font-size:20px;letter-spacing:.02em}
+.brand .mark{width:38px;height:38px;border-radius:10px;background:var(--gold);color:var(--navy);display:grid;place-items:center;font-weight:900;font-size:19px}
+.brand small{display:block;font-size:12px;color:var(--gold-soft);font-weight:600;letter-spacing:.05em;line-height:1.3}
+.header-spacer{flex:1}
+.header-link{display:inline-flex;align-items:center;gap:6px;text-decoration:none;font-size:15px;font-weight:700;color:var(--navy);background:var(--gold);padding:9px 16px;border-radius:999px;white-space:nowrap;min-height:44px}
+.header-link:hover{background:#e6c451}
+.hero{background:linear-gradient(135deg,var(--navy) 0%,var(--navy-2) 55%,var(--navy-3) 100%);color:#fff;padding:40px 20px 38px}
+.hero-inner{max-width:1080px;margin:0 auto}
+.eyebrow{display:inline-block;font-size:14px;font-weight:700;letter-spacing:.08em;color:var(--gold);border:1px solid rgba(212,175,55,.55);border-radius:999px;padding:4px 14px;margin-bottom:14px}
+.hero h1{margin:0 0 12px;font-size:36px;line-height:1.3;letter-spacing:-.02em}
+.hero h1 em{color:var(--gold);font-style:normal}
+.hero p{margin:0;color:#c7d2e0;font-size:18px;max-width:800px}
+.wrap{max-width:1080px;margin:0 auto;padding:28px 20px 10px}
+.tabs{display:flex;gap:10px;background:#ece8dd;border-radius:16px;padding:6px;margin-bottom:20px;flex-wrap:wrap}
+.tab{flex:1 1 220px;border:0;background:transparent;border-radius:12px;font-size:19px;font-weight:800;color:var(--muted);padding:14px 12px;cursor:pointer;min-height:56px}
+.tab[aria-selected="true"]{background:var(--navy);color:var(--gold-soft);box-shadow:0 4px 12px rgba(15,27,46,.18)}
+.calc{background:var(--card);border:1px solid var(--line);border-radius:20px;box-shadow:0 8px 26px rgba(15,27,46,.07);padding:28px 26px}
+.calc h2{margin:0 0 6px;font-size:24px;color:var(--navy);letter-spacing:-.01em}
+.calc .sub{margin:0 0 20px;color:var(--muted);font-size:16px}
+.panel[hidden]{display:none}
+.field{margin-bottom:18px}
+.field label,.field .label{display:block;font-weight:800;font-size:18px;margin-bottom:8px;color:var(--navy)}
+.hint{font-size:15px;color:var(--muted);margin-top:6px}
+.input-money{display:flex;align-items:center;gap:10px;background:#fff;border:2px solid #cfd5e0;border-radius:14px;padding:4px 14px;transition:border-color .15s}
+.input-money:focus-within{border-color:var(--gold);box-shadow:0 0 0 4px rgba(212,175,55,.18)}
+.input-money input{flex:1;border:0;outline:0;font-size:24px;font-weight:800;color:var(--navy);padding:11px 0;min-width:0;text-align:right;line-height:1.2;background:transparent}
+.input-money .unit{font-size:18px;font-weight:700;color:var(--muted);flex:0 0 auto}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+select.big{width:100%;font-size:19px;font-weight:700;color:var(--navy);padding:13px 14px;border-radius:14px;border:2px solid #cfd5e0;background:#fff;min-height:56px}
+select.big:focus{outline:none;border-color:var(--gold);box-shadow:0 0 0 4px rgba(212,175,55,.18)}
+.seg{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.seg button{border:2px solid #cfd5e0;background:#fff;border-radius:14px;padding:14px 8px;font-size:18px;font-weight:800;color:var(--navy);cursor:pointer;min-height:58px}
+.seg button[aria-pressed="true"]{background:var(--navy);color:var(--gold-soft);border-color:var(--navy)}
+.result{margin-top:24px;background:var(--navy);color:#fff;border-radius:20px;padding:26px 24px;box-shadow:0 10px 26px rgba(15,27,46,.18)}
+.result .r-head{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:10px}
+.result .r-head h3{margin:0;font-size:20px;color:var(--gold-soft);letter-spacing:.02em}
+.result .r-head span{font-size:14px;color:#9fb0c7}
+.big{font-size:42px;font-weight:900;line-height:1.2;letter-spacing:-.02em;color:#fff}
+.big .unit{font-size:22px;font-weight:700;color:var(--gold-soft);margin-left:4px}
+.big-label{font-size:15px;color:#9fb0c7;margin-bottom:2px}
+.badge{display:inline-block;margin-top:10px;font-size:15px;font-weight:800;border-radius:999px;padding:4px 14px}
+.badge.ok{background:#1f6e43;color:#eafff2}
+.badge.no{background:#7a2a2a;color:#ffecec}
+.rows{margin-top:16px;border-top:1px solid rgba(255,255,255,.14);padding-top:12px}
+.row{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:8px 0;font-size:17px;color:#c7d2e0;border-bottom:1px dashed rgba(255,255,255,.12)}
+.row:last-child{border-bottom:0}
+.row b{color:#fff;font-size:19px;white-space:nowrap}
+.row.total b{color:var(--gold);font-size:23px}
+.note-line{margin-top:12px;font-size:15px;color:#9fb0c7;line-height:1.65}
+.actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:18px}
+.btn{border:0;border-radius:14px;font-size:18px;font-weight:800;padding:14px 22px;cursor:pointer;min-height:54px;flex:1 1 160px}
+.btn-gold{background:var(--gold);color:var(--navy)}
+.btn-gold:hover{background:#e6c451}
+.btn-ghost{background:transparent;color:#fff;border:2px solid rgba(255,255,255,.4)}
+.btn-ghost:hover{border-color:var(--gold);color:var(--gold-soft)}
+.info{margin-top:24px;background:#fffdf6;border:1px solid #eddfb2;border-left:6px solid var(--gold);border-radius:14px;padding:20px 22px;font-size:16px;color:#4c4a40}
+.info h3{margin:0 0 8px;font-size:19px;color:var(--navy)}
+.info ul{margin:0;padding-left:20px}
+.info li{margin:6px 0}
+.info table{width:100%;border-collapse:collapse;margin:10px 0 6px;font-size:15.5px;background:#fff}
+.info th,.info td{border:1px solid #e3d9bb;padding:8px 10px;text-align:left}
+.info th{background:#f6efd9;color:var(--navy)}
+.links{display:flex;gap:12px;flex-wrap:wrap;margin:26px 0 6px}
+.link-btn{flex:1 1 220px;text-align:center;text-decoration:none;background:var(--navy);color:var(--gold-soft);font-weight:800;border-radius:14px;padding:15px 18px;font-size:17px;min-height:54px;display:flex;align-items:center;justify-content:center}
+.link-btn:hover{background:var(--navy-3)}
+.link-btn.outline{background:#fff;color:var(--navy);border:2px solid var(--line)}
+.link-btn.outline:hover{border-color:var(--gold)}
+.site-footer{margin-top:40px;background:var(--navy);color:#94a3b8;padding:26px 20px 30px;font-size:15px}
+.footer-inner{max-width:1080px;margin:0 auto;display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between}
+.site-footer a{color:var(--gold-soft);font-weight:700;text-decoration:none}
+@media (max-width:640px){
+  body{font-size:17px}
+  .hero{padding:30px 18px 28px}
+  .hero h1{font-size:28px}
+  .hero p{font-size:16px}
+  .wrap{padding:20px 14px 8px}
+  .calc{padding:22px 18px;border-radius:16px}
+  .result{padding:22px 18px;border-radius:16px}
+  .big{font-size:33px}
+  .grid2{grid-template-columns:1fr}
+  .seg{grid-template-columns:1fr}
+  .tab{font-size:17px;padding:12px 8px}
+  .header-inner{padding:12px 14px}
+  .brand{font-size:18px}
+  .header-link{font-size:14px;padding:8px 12px}
+  .input-money input{font-size:22px}
+}
+</style>
+</head>
+<body>
+<header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="index.html" aria-label="Smart Biz 무료 계산기 홈으로 이동">
+      <span class="mark">SB</span>
+      <span>Smart Biz<small>무료 계산기</small></span>
+    </a>
+    <span class="header-spacer"></span>
+    <a class="header-link" href="https://smartbiz-kr.blogspot.com/">← Smart Biz 블로그</a>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="hero-inner">
+    <span class="eyebrow">2026년 귀속 기준 · 2026.12.31 확인</span>
+    <h1>연말정산 · 근로장려금<br><em>간편 계산기</em></h1>
+    <p>카드 사용액으로 예상 소득공제액을 계산하고, 가구 유형·총소득·재산으로 근로장려금 지급 가능 여부와 모의 구간액을 확인해 보세요.</p>
+  </div>
+</section>
+
+<main class="wrap">
+  <div class="tabs" role="tablist" aria-label="계산기 선택">
+    <button class="tab" role="tab" id="tab-card" aria-selected="true" aria-controls="panel-card" type="button">① 카드 소득공제 간이 계산</button>
+    <button class="tab" role="tab" id="tab-eitc" aria-selected="false" aria-controls="panel-eitc" type="button">② 근로장려금 자가진단</button>
+  </div>
+
+  <!-- ============ TAB 1: 카드 소득공제 ============ -->
+  <section class="calc panel" id="panel-card" role="tabpanel" aria-labelledby="tab-card">
+    <h2>카드 소득공제 간이 계산</h2>
+    <p class="sub">2026년에 쓴 금액을 결제 수단·대상별로 나눠 입력하세요. 총급여의 25%를 넘는 금액에서 공제가 계산됩니다.</p>
+
+    <div class="grid2">
+      <div class="field">
+        <label for="salary">총급여액 (연)</label>
+        <div class="input-money"><input id="salary" type="text" inputmode="numeric" value="50,000,000"><span class="unit">원</span></div>
+        <p class="hint">비과세 소득을 뺀 근로소득 원천징수영수증의 총급여</p>
+      </div>
+      <div class="field">
+        <label for="children">부양자녀 수 (기본공제 대상)</label>
+        <select id="children" class="big">
+          <option value="0">없음 (기본한도 300만 / 250만)</option>
+          <option value="1">1명 (기본한도 350만 / 275만)</option>
+          <option value="2">2명 이상 (기본한도 400만 / 300만)</option>
+        </select>
+        <p class="hint">2026년 귀속부터 자녀 수에 따라 기본 한도가 올라갑니다.</p>
+      </div>
+    </div>
+
+    <div class="grid2">
+      <div class="field">
+        <label for="credit">신용카드 사용액 (일반)</label>
+        <div class="input-money"><input id="credit" type="text" inputmode="numeric" value="15,000,000"><span class="unit">원</span></div>
+        <p class="hint">전통시장·대중교통·문화체육 사용분은 빼고 입력</p>
+      </div>
+      <div class="field">
+        <label for="check">체크카드 · 현금영수증</label>
+        <div class="input-money"><input id="check" type="text" inputmode="numeric" value="5,000,000"><span class="unit">원</span></div>
+        <p class="hint">직불·선불카드 포함 (전통시장·대중교통·문화체육 제외)</p>
+      </div>
+      <div class="field">
+        <label for="market">전통시장 사용액</label>
+        <div class="input-money"><input id="market" type="text" inputmode="numeric" value="1,000,000"><span class="unit">원</span></div>
+        <p class="hint">공제율 40%</p>
+      </div>
+      <div class="field">
+        <label for="transit">대중교통 사용액</label>
+        <div class="input-money"><input id="transit" type="text" inputmode="numeric" value="600,000"><span class="unit">원</span></div>
+        <p class="hint">버스·지하철·철도·택시 등 공제율 40%</p>
+      </div>
+      <div class="field">
+        <label for="culture">문화체육 사용액 (선택)</label>
+        <div class="input-money"><input id="culture" type="text" inputmode="numeric" value="0"><span class="unit">원</span></div>
+        <p class="hint">도서·공연·영화·박물관·미술관·수영장·체력단련장 · 총급여 7천만 원 이하 30%</p>
+      </div>
+    </div>
+
+    <div class="result" aria-live="polite">
+      <div class="r-head">
+        <h3>예상 신용카드 등 소득공제액</h3>
+        <span>2026년 귀속 · 2027년 1~2월 연말정산 반영</span>
+      </div>
+      <div class="big-label" id="card-big-label">공제 한도와 추가공제를 반영한 간이 계산</div>
+      <div class="big"><span id="card-total">0</span><span class="unit">원</span></div>
+      <span class="badge ok" id="card-badge">공제 가능</span>
+
+      <div class="rows">
+        <div class="row"><span>공제 문턱 (총급여의 25%)</span><b id="card-threshold">0원</b></div>
+        <div class="row"><span>공제 대상 사용액 합계</span><b id="card-used">0원</b></div>
+        <div class="row"><span>공제가능금액 (문턱 초과분 × 공제율)</span><b id="card-base">0원</b></div>
+        <div class="row"><span>기본공제 (한도 적용)</span><b id="card-basic">0원</b></div>
+        <div class="row"><span>추가공제 (전통시장·대중교통·문화체육)</span><b id="card-extra">0원</b></div>
+        <div class="row total"><span>최종 예상 공제액</span><b id="card-final">0원</b></div>
+      </div>
+      <p class="note-line" id="card-note"></p>
+
+      <div class="actions">
+        <button type="button" class="btn btn-gold" id="card-copy">결과 복사</button>
+        <button type="button" class="btn btn-ghost" id="card-reset">초기화</button>
+      </div>
+    </div>
+
+    <div class="info">
+      <h3>2026년 귀속 카드 소득공제 기준</h3>
+      <ul>
+        <li><b>공제 문턱</b>: 신용카드·체크카드·현금영수증 등 사용액 합계가 <b>총급여의 25%</b>를 넘어야 하고, 넘는 금액에 대해 공제합니다. 문턱까지는 공제율이 낮은 신용카드(15%)로, 문턱을 넘는 부분은 체크카드·현금영수증(30%)으로 쓰는 것이 유리합니다.</li>
+        <li><b>공제율</b>: 신용카드 15%, 체크카드·현금영수증 30%, 전통시장 40%, 대중교통 40%, 도서·공연·영화·박물관·미술관·수영장·체력단련장 등 문화체육(총급여 7천만 원 이하) 30%.</li>
+        <li><b>기본 한도</b>: 총급여 7천만 원 이하 300만 원(자녀 1명 350만, 2명 이상 400만) / 7천만 원 초과 250만 원(자녀 1명 275만, 2명 이상 300만).</li>
+        <li><b>추가 한도</b>: 기본 한도를 넘는 금액 중 전통시장·대중교통·문화체육 공제액만큼 추가 공제(총급여 7천만 원 이하 300만 원, 초과 200만 원 한도).</li>
+        <li><b>참고</b>: 이 계산기는 법 조문의 산식을 단순화한 모의 계산입니다. 실제 공제액은 국세청 연말정산 간소화 서비스 자료와 원천징수영수증으로 확정됩니다.</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ============ TAB 2: 근로장려금 ============ -->
+  <section class="calc panel" id="panel-eitc" role="tabpanel" aria-labelledby="tab-eitc" hidden>
+    <h2>근로장려금 자격 · 예상액 자가진단</h2>
+    <p class="sub">2026년 소득분(2027년 5월 정기 신청) 기준입니다. 가구 유형과 부부합산 총소득, 재산 구간을 골라 주세요.</p>
+
+    <div class="field">
+      <span class="label" id="eitc-type-label">가구 유형</span>
+      <div class="seg" role="group" aria-labelledby="eitc-type-label">
+        <button type="button" data-type="single" aria-pressed="true">단독가구</button>
+        <button type="button" data-type="singleEarner" aria-pressed="false">홑벌이 가구</button>
+        <button type="button" data-type="dual" aria-pressed="false">맞벌이 가구</button>
+      </div>
+      <p class="hint" id="eitc-type-hint">단독: 배우자·18세 미만 부양자녀·70세 이상 직계존속이 모두 없는 가구</p>
+    </div>
+
+    <div class="grid2">
+      <div class="field">
+        <label for="eitc-income">부부합산 총소득 (연)</label>
+        <div class="input-money"><input id="eitc-income" type="text" inputmode="numeric" value="15,000,000"><span class="unit">원</span></div>
+        <p class="hint">근로소득(총급여) + 사업소득(수입×조정률) + 종교인소득 + 기타소득 + 이자·배당·연금소득</p>
+      </div>
+      <div class="field">
+        <label for="eitc-asset">가구원 전체 재산 합계 (2026.6.1 기준)</label>
+        <select id="eitc-asset" class="big">
+          <option value="full">2.4억 원 미만 (감액 없음)</option>
+          <option value="half">1.7억 원 이상 ~ 2.4억 원 미만 (50%만 지급)</option>
+          <option value="over">2.4억 원 이상 (대상 아님)</option>
+        </select>
+        <p class="hint">주택·토지·승용차·전세금·예금·주식 등 합계, 부채는 차감하지 않음</p>
+      </div>
+    </div>
+
+    <div class="result" aria-live="polite">
+      <div class="r-head">
+        <h3>예상 근로장려금</h3>
+        <span>2026년 귀속 · 조세특례제한법 제100조의5 산식</span>
+      </div>
+      <div class="big-label" id="eitc-big-label">-</div>
+      <div class="big"><span id="eitc-amount">0</span><span class="unit">원</span></div>
+      <span class="badge ok" id="eitc-badge">지급 가능</span>
+
+      <div class="rows">
+        <div class="row"><span>가구 유형 · 총소득 기준</span><b id="eitc-row-standard">-</b></div>
+        <div class="row"><span>최대 지급액</span><b id="eitc-row-max">-</b></div>
+        <div class="row"><span>적용 구간</span><b id="eitc-row-band">-</b></div>
+        <div class="row"><span>재산 감액</span><b id="eitc-row-asset">-</b></div>
+        <div class="row total"><span>예상 지급액 (모의 구간액)</span><b id="eitc-row-total">-</b></div>
+      </div>
+      <p class="note-line" id="eitc-note"></p>
+
+      <div class="actions">
+        <button type="button" class="btn btn-gold" id="eitc-copy">결과 복사</button>
+        <button type="button" class="btn btn-ghost" id="eitc-reset">초기화</button>
+      </div>
+    </div>
+
+    <div class="info">
+      <h3>2026년 귀속 근로장려금 기준 (2027년 5월 신청)</h3>
+      <table>
+        <thead><tr><th>가구 유형</th><th>총소득 기준</th><th>최대 지급액</th><th>평탄 구간(최대 지급)</th></tr></thead>
+        <tbody>
+          <tr><td>단독가구</td><td>2,200만 원 미만</td><td>165만 원</td><td>400만 ~ 900만 원</td></tr>
+          <tr><td>홑벌이 가구</td><td>3,200만 원 미만</td><td>285만 원</td><td>700만 ~ 1,400만 원</td></tr>
+          <tr><td>맞벌이 가구</td><td>4,400만 원 미만</td><td>330만 원</td><td>800만 ~ 1,700만 원</td></tr>
+        </tbody>
+      </table>
+      <ul>
+        <li><b>재산 요건</b>: 가구원 전체 재산 합계 2.4억 원 미만(2026.6.1 기준, 부채 차감 안 함). 1.7억 원 이상 2.4억 원 미만이면 산정액의 50%만 지급합니다.</li>
+        <li><b>가구 구분</b>: 맞벌이 가구는 신청인과 배우자 각각의 총급여액 등이 300만 원 이상이어야 합니다. 홑벌이 가구는 배우자가 있으면서 배우자의 총급여액 등이 300만 원 미만이거나, 배우자가 없어도 부양자녀·70세 이상 직계존속이 있는 가구입니다.</li>
+        <li><b>최소 지급액</b>: 산정액이 3만 원 미만이면 최소 3만 원부터 지급됩니다.</li>
+        <li><b>2027년 소득분부터 상향</b>: 2026.12.22 공포된 조세특례제한법 개정(법률 제22152호)으로 2027년 소득분부터 총소득 기준과 최대 지급액이 오릅니다 — 단독 2,600만·180만, 홑벌이 3,700만·310만, 맞벌이 5,200만·360만 원. 2027년 5월 정기 신청은 2026년 소득분이라 위 표(현행) 기준입니다.</li>
+        <li><b>참고</b>: 실제 지급액은 시행령 별표 11의 근로장려금 산정표(총급여 10만 원 구간)와 국세청 심사 결과에 따라 이 계산과 수천 원 차이가 날 수 있습니다.</li>
+      </ul>
+    </div>
+  </section>
+
+  <nav class="links" aria-label="관련 링크">
+    <a class="link-btn outline" href="index.html">← 다른 계산기 보기</a>
+    <a class="link-btn" href="https://smartbiz-kr.blogspot.com/">Smart Biz 블로그 글 보기 →</a>
+  </nav>
+</main>
+
+<footer class="site-footer">
+  <div class="footer-inner">
+    <span>© Smart Biz 무료 계산기 · 모의 계산 참고용 (정확한 금액은 국세청 확인)</span>
+    <span><a href="index.html">전체 계산기 보기</a></span>
+  </div>
+</footer>
+
+<script>
+(function(){
+  function num(el){ return Number(String(el.value).replace(/[^0-9]/g,'')) || 0; }
+  function fmt(n){ return Math.round(n).toLocaleString('ko-KR'); }
+  function won(n){ return fmt(n) + '원'; }
+  function commaInput(el){
+    el.addEventListener('input', function(){
+      var d = String(el.value).replace(/[^0-9]/g,'');
+      el.value = d ? Number(d).toLocaleString('ko-KR') : '';
+    });
+  }
+
+  /* ---------- Tabs ---------- */
+  var tabs = [document.getElementById('tab-card'), document.getElementById('tab-eitc')];
+  var panels = [document.getElementById('panel-card'), document.getElementById('panel-eitc')];
+  tabs.forEach(function(t, i){
+    t.addEventListener('click', function(){
+      tabs.forEach(function(tt, j){
+        tt.setAttribute('aria-selected', i===j ? 'true' : 'false');
+        panels[j].hidden = (i!==j);
+      });
+    });
+  });
+
+  /* ---------- TAB 1: 카드 소득공제 ---------- */
+  var cEls = ['salary','credit','check','market','transit','culture'].map(function(id){ return document.getElementById(id); });
+  cEls.forEach(commaInput);
+  var childrenSel = document.getElementById('children');
+
+  function calcCard(){
+    var salary = num(document.getElementById('salary'));
+    var credit = num(document.getElementById('credit'));
+    var check  = num(document.getElementById('check'));
+    var market = num(document.getElementById('market'));
+    var transit= num(document.getElementById('transit'));
+    var culture= num(document.getElementById('culture'));
+    var kids = Number(childrenSel.value);
+
+    var over70 = salary > 70000000;
+    var threshold = salary * 0.25;
+    var used = credit + check + market + transit + culture;
+
+    // 문화체육: 총급여 7천만원 이하만 30% 별도 공제 (초과자는 일반 결제수단 공제로 흡수되는 것으로 단순화)
+    if(over70){
+      // 7천만원 초과자는 문화체육 사용분을 결제수단별 공제로 계산(신용 15% 가정)
+      credit += culture; culture = 0;
+      used = credit + check + market + transit + culture;
+    }
+
+    var baseLimit = over70 ? (kids===0?2500000:kids===1?2750000:3000000)
+                           : (kids===0?3000000:kids===1?3500000:4000000);
+    var extraLimit = over70 ? 2000000 : 3000000;
+
+    var total = 0, baseAmt = 0, basic = 0, extra = 0, note = '';
+    if(salary <= 0){
+      note = '총급여액을 입력해 주세요.';
+    } else if(used <= threshold){
+      note = '사용액 합계가 총급여의 25%(' + won(Math.floor(threshold)) + ') 이하라 소득공제가 없습니다.';
+    } else {
+      // 공제가능금액 ⑱ = 각 공제율 합 - 문턱 해당분 공제
+      var a = credit*0.15, b = check*0.30, c = culture*0.30, d = market*0.40, e = transit*0.40;
+      total = a + b + c + d + e;
+      // 문턱(⑥) 공제: 공제율 낮은 순서대로 문턱을 채움
+      var x = Math.min(threshold, credit);
+      var y = Math.min(Math.max(threshold - x, 0), check + culture);
+      var z = Math.min(Math.max(threshold - x - y, 0), market + transit);
+      var cut = x*0.15 + y*0.30 + z*0.40;
+      baseAmt = Math.max(0, total - cut);
+
+      basic = Math.min(baseAmt, baseLimit);
+      var extraPossible = Math.min(d + e + c, extraLimit); // 전통시장·대중교통·문화체육 공제액
+      extra = Math.min(Math.max(baseAmt - basic, 0), extraPossible);
+      total = basic + extra;
+      if(baseAmt > basic && extra === 0) note = '기본 한도를 넘는 공제액이 있지만 전통시장·대중교통·문화체육 사용분이 없어 추가공제는 없습니다.';
+      else if(extra === extraPossible && extraPossible > 0 && baseAmt - basic > extraPossible) note = '추가공제는 전통시장·대중교통·문화체육 공제액(또는 추가 한도)까지만 인정됩니다.';
+      else note = '문턱까지의 사용분은 낮은 공제율 순서로 차감했습니다. 실제 금액은 국세청 간소화 자료 기준으로 확정됩니다.';
+    }
+
+    document.getElementById('card-threshold').textContent = won(Math.floor(threshold));
+    document.getElementById('card-used').textContent = won(used);
+    document.getElementById('card-base').textContent = won(Math.floor(baseAmt));
+    document.getElementById('card-basic').textContent = won(Math.floor(basic));
+    document.getElementById('card-extra').textContent = won(Math.floor(extra));
+    document.getElementById('card-final').textContent = won(Math.floor(total));
+    document.getElementById('card-total').textContent = fmt(Math.floor(total));
+    document.getElementById('card-note').textContent = note;
+    var badge = document.getElementById('card-badge');
+    if(total > 0){ badge.className = 'badge ok'; badge.textContent = '공제 가능'; }
+    else { badge.className = 'badge no'; badge.textContent = '공제 없음'; }
+
+    window.__cardCopy = '[' + (over70 ? '총급여 7천만원 초과' : '총급여 7천만원 이하') + ' · 자녀 ' + (kids===0?'없음':kids===1?'1명':'2명 이상') + ']\n' +
+      '총급여: ' + won(salary) + '\n' +
+      '공제 문턱(25%): ' + won(Math.floor(threshold)) + ' / 사용액 합계: ' + won(used) + '\n' +
+      '공제가능금액: ' + won(Math.floor(baseAmt)) + '\n' +
+      '기본공제: ' + won(Math.floor(basic)) + ' + 추가공제: ' + won(Math.floor(extra)) + '\n' +
+      '최종 예상 소득공제액: ' + won(Math.floor(total)) + '\n' +
+      '* Smart Biz 무료 계산기 모의 계산 참고용 (2026년 귀속)';
+  }
+  cEls.forEach(function(el){ el.addEventListener('input', calcCard); });
+  childrenSel.addEventListener('change', calcCard);
+  document.getElementById('card-reset').addEventListener('click', function(){
+    document.getElementById('salary').value = '50,000,000';
+    document.getElementById('credit').value = '15,000,000';
+    document.getElementById('check').value = '5,000,000';
+    document.getElementById('market').value = '1,000,000';
+    document.getElementById('transit').value = '600,000';
+    document.getElementById('culture').value = '0';
+    childrenSel.value = '0';
+    calcCard();
+  });
+  document.getElementById('card-copy').addEventListener('click', function(){ copyText(this, window.__cardCopy); });
+
+  /* ---------- TAB 2: 근로장려금 ---------- */
+  var eitcType = 'single';
+  var eitcIncome = document.getElementById('eitc-income');
+  var eitcAsset = document.getElementById('eitc-asset');
+  commaInput(eitcIncome);
+
+  var TYPE = {
+    single:     { name:'단독가구',   cap:22000000, max:1650000, ramp:4000000, flatEnd:9000000,  hint:'단독: 배우자·18세 미만 부양자녀·70세 이상 직계존속이 모두 없는 가구' },
+    singleEarner:{ name:'홑벌이 가구', cap:32000000, max:2850000, ramp:7000000, flatEnd:14000000, hint:'홑벌이: 배우자(총급여액 등 300만 원 미만) 또는 18세 미만 부양자녀·70세 이상 직계존속이 있는 가구' },
+    dual:       { name:'맞벌이 가구', cap:44000000, max:3300000, ramp:8000000, flatEnd:17000000, hint:'맞벌이: 신청인과 배우자 각각의 총급여액 등이 300만 원 이상인 가구' }
+  };
+  Array.prototype.forEach.call(document.querySelectorAll('.seg button'), function(b){
+    b.addEventListener('click', function(){
+      eitcType = b.dataset.type;
+      Array.prototype.forEach.call(document.querySelectorAll('.seg button'), function(x){
+        x.setAttribute('aria-pressed', x===b ? 'true' : 'false');
+      });
+      document.getElementById('eitc-type-hint').textContent = TYPE[eitcType].hint;
+      calcEitc();
+    });
+  });
+  eitcIncome.addEventListener('input', calcEitc);
+  eitcAsset.addEventListener('change', calcEitc);
+
+  function calcEitc(){
+    var t = TYPE[eitcType];
+    var income = num(eitcIncome);
+    var asset = eitcAsset.value;
+    var badge = document.getElementById('eitc-badge');
+    var amountEl = document.getElementById('eitc-amount');
+    var bigLabel = document.getElementById('eitc-big-label');
+    var noteEl = document.getElementById('eitc-note');
+    var band = '-', assetText = '-', amount = 0, eligible = true, reason = '', note = '';
+
+    document.getElementById('eitc-row-standard').textContent = t.name + ' · ' + (t.cap/10000).toLocaleString('ko-KR') + '만 원 미만';
+    document.getElementById('eitc-row-max').textContent = (t.max/10000) + '만 원';
+
+    if(asset === 'over'){ eligible = false; reason = 'asset'; }
+    if(income >= t.cap){ eligible = false; reason = 'income'; }
+    if(eitcType === 'dual' && income < 6000000){ eligible = false; reason = 'dual'; }
+
+    if(!eligible){
+      amount = 0; band = '해당 없음';
+      if(reason === 'income') note = '부부합산 총소득이 ' + (t.cap/10000).toLocaleString('ko-KR') + '만 원 이상이라 근로장려금 소득 요건에 해당하지 않습니다.';
+      else if(reason === 'asset') note = '가구원 전체 재산이 2.4억 원 이상이라 근로장려금 재산 요건에 해당하지 않습니다.';
+      else note = '맞벌이 가구는 신청인과 배우자 각각의 총급여액 등이 300만 원 이상이어야 합니다(합산 600만 원 이상). 가구 유형을 다시 확인해 주세요.';
+      badge.className = 'badge no'; badge.textContent = '대상 아님';
+      bigLabel.textContent = '지급 요건에 해당하지 않습니다';
+    } else {
+      var r = t.max / (t.ramp); // 점증 기울기
+      var d = t.max / (t.cap - t.flatEnd); // 점감 기울기
+      if(income < t.ramp){
+        amount = income * r; band = '점증 구간 (' + (t.ramp/10000).toLocaleString('ko-KR') + '만 원 미만)';
+      } else if(income < t.flatEnd){
+        amount = t.max; band = '평탄 구간 (최대 지급)';
+      } else {
+        amount = t.max - (income - t.flatEnd) * d; band = '점감 구간';
+      }
+      if(amount < 30000) amount = 30000;
+      if(asset === 'half'){ amount = amount * 0.5; assetText = '재산 1.7억~2.4억 → 50% 지급'; }
+      else assetText = '2.4억 미만 → 감액 없음';
+      amount = Math.floor(amount / 1000) * 1000;
+      badge.className = 'badge ok'; badge.textContent = '지급 가능';
+      bigLabel.textContent = t.name + ' · ' + band + ' 모의 구간액';
+      note = '실제 지급액은 시행령 별표 11 산정표(10만 원 구간)와 국세청 심사에 따라 수천 원 차이가 날 수 있습니다. 정기 신청은 2027년 5월, 지급은 통상 8월 말경입니다.';
+    }
+
+    document.getElementById('eitc-amount').textContent = fmt(amount);
+    document.getElementById('eitc-row-band').textContent = band;
+    document.getElementById('eitc-row-asset').textContent = assetText;
+    document.getElementById('eitc-row-total').textContent = eligible ? won(amount) : '0원';
+    noteEl.textContent = note;
+
+    window.__eitcCopy = '[' + t.name + ' 근로장려금 자가진단 · 2026년 귀속]\n' +
+      '부부합산 총소득: ' + won(income) + '\n' +
+      '재산: ' + eitcAsset.options[eitcAsset.selectedIndex].text + '\n' +
+      (eligible ? ('예상 지급액: ' + won(amount) + ' (' + band + ')') : ('결과: 대상 아님 - ' + note)) + '\n' +
+      '* Smart Biz 무료 계산기 모의 계산 참고용';
+  }
+  document.getElementById('eitc-reset').addEventListener('click', function(){
+    eitcType = 'single';
+    Array.prototype.forEach.call(document.querySelectorAll('.seg button'), function(x){
+      x.setAttribute('aria-pressed', x.dataset.type === 'single' ? 'true' : 'false');
+    });
+    document.getElementById('eitc-type-hint').textContent = TYPE.single.hint;
+    eitcIncome.value = '15,000,000';
+    eitcAsset.value = 'full';
+    calcEitc();
+  });
+  document.getElementById('eitc-copy').addEventListener('click', function(){ copyText(this, window.__eitcCopy); });
+
+  /* ---------- Copy ---------- */
+  function copyText(btn, txt){
+    txt = txt || '';
+    function done(){ var old = btn.textContent; btn.textContent = '복사됨 ✓'; setTimeout(function(){ btn.textContent = old; }, 1600); }
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(txt).then(done).catch(function(){ fallback(txt, done); });
+    } else fallback(txt, done);
+  }
+  function fallback(txt, cb){
+    var ta = document.createElement('textarea'); ta.value = txt; ta.style.position='fixed'; ta.style.opacity='0';
+    document.body.appendChild(ta); ta.select(); try{ document.execCommand('copy'); }catch(e){}
+    document.body.removeChild(ta); cb();
+  }
+
+  calcCard();
+  calcEitc();
+})();
+</script>
+</body>
+</html>
